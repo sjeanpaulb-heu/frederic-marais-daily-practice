@@ -2797,7 +2797,7 @@ function sPairs(d){
 }
 function sMistakes(d){
   const c=S.cur;
-  const qs=c.items.map((it,i)=>{const m=DATA.mistakes[it.tag],q=m.items[it.i];return mcq("M"+i,i+1,{q:q.q,opts:q.opts,fr:m.fr},{tag:it.tag,extra:it.extra});}).join("");
+  const qs=c.items.map((it,i)=>{const m=DATA.mistakes[it.tag],q=m.items[it.i];return mcq("M"+i,i+1,{q:q.q,opts:q.opts,fr:m.fr,exp:q.exp},{tag:it.tag,extra:it.extra});}).join("");
   const ex=c.extra.length?'<p class="small"><strong>Extra drill today:</strong> '+esc(c.extra.map(t=>DATA.mistakes[t].label).join(", "))+". You made this mistake last time, so there are "+A.extraQuestions+" more questions on it.</p>":"";
   return step(5,'<p class="do">These are your recorded mistakes, taken from Block 1 (essential phrases) and Block 7 (speaking task) of your days. Structure: short sentences in the present simple, the past simple and the future with going to. Say the full sentence aloud first. Then choose and press Check. After each answer, the reason appears underneath, right or wrong.</p>'+frBox("Ce sont vos erreurs notées par Stephen, tirées du bloc 1 (phrases essentielles) et du bloc 7 (tâche orale) de vos journées. Structure : phrases courtes au présent simple, au passé simple et au futur avec going to. Dites d'abord la phrase complète à voix haute, puis choisissez et appuyez sur « Check ». Après chaque réponse, la raison s'affiche en dessous, que la réponse soit juste ou fausse.")+ex+qs);
 }
