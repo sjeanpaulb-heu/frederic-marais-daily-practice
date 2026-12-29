@@ -157,388 +157,2507 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;color:var(--ink2);fo
    To update the profile: edit DATA.profile. To log a change: add a line to DATA.version.changes.
    To change the adaptation thresholds: edit DATA.adapt.
    ===================================================================== */
-const DATA = {
-  version: {
-    number: "2.0",
-    date: "4 Dec 2026",
-    changes: [
-      {v: "2.0", date: "4 Dec 2026", text: "The cahier becomes a daily practice page: 12 days, about 20 minutes a day, real recordings, adaptation, progress saved on this device."},
-      {v: "2.0", date: "4 Dec 2026", text: "Profile updated by Stephen: SAP supply-chain functional consultant, new consulting job. Level A2, simple material, a lot of French help."},
-      {v: "2.0", date: "4 Dec 2026", text: "My mistakes drill built from the 7 recorded mistakes of the profile card."},
-      {v: "1", date: "26 Nov and 1 Dec 2026", text: "Cahier 'Meetings and Calls' (Cours 2 and Cours 3). Still online, and used here for its real MP3 recordings."}
-    ],
-    toLink: [
-      "Direct MP3 links for the 5 echo phrases of the cahier (Cours 2). Today the page opens the cahier.",
-      "Direct MP3 links (normal and slow) for 'Écoute 2 · Un client appelle'. Today the page opens the cahier.",
-      "British Council recordings have no MP3 link and no time marks. The page opens each page in a new tab."
-    ]
-  },
-  profile: {
-    name: "Frédéric",
-    storageKey: "fb-frederic-daily-v2",
-    teacher: "Stephen J. Blackman",
-    teacherEmail: "stephen.b.lecercledeslangues@gmail.com",
-    level: "A2 · simple",
-    address: "vous",
-    cahierUrl: "https://frederic-meetings-and-calls.netlify.app/",
-    goal: {
-      en: "Speak in meetings with customers on international SAP projects (supply chain and sales). New consulting job: meetings, client communication, functional vocabulary. Clear, neutral international English.",
-      fr: "Votre objectif : parler en réunion avec des clients sur des projets SAP internationaux (supply chain et ventes). Nouveau poste de consultant : réunions, communication avec le client, vocabulaire fonctionnel. Un anglais international neutre et clair."
-    },
-    method: {
-      en: "Stephen's method: essential phrases, listening, shadowing, personalised learning, adaptation. In class: camera off to train your ear, camera on for pronunciation. 1 hour = 10 to 15 minutes free conversation, about 30 minutes lesson, about 15 minutes review.",
-      fr: "La méthode de Stephen : phrases essentielles, écoute, shadowing, apprentissage personnalisé, adaptation. En cours : caméra éteinte pour entraîner votre oreille, caméra allumée pour la prononciation. 1 heure = 10 à 15 minutes de conversation libre, environ 30 minutes de leçon, environ 15 minutes de révision."
-    },
-    weak: "Needs a lot of French support. Last stopped at the echo stage (Listening 2, speaking and role-play not done on 26 Nov)."
-  },
-  adapt: {
-    repeatHard: 3, repeatErrors: 6, maxRepeats: 2, extraQuestions: 2, maxExtraTags: 2, fixedStreak: 3,
-    lines: [
-      "Repeat: if you rate 3 or more steps 'hard', or make 6 or more errors, you do the same day again (2 times maximum).",
-      "Extra drill: if you make one of your recorded mistakes, the next day adds 2 questions on it. A mistake is 'fixed' after 3 correct answers in a row.",
-      "Move up: if not, you go to the next day. The page decides with these simple rules, in your browser. No AI. Nothing is sent."
-    ],
-    fr: "1. Répéter : si vous notez 3 étapes ou plus « hard », ou si vous faites 6 erreurs ou plus, vous refaites le même jour (2 fois maximum). 2. Exercice en plus : si vous faites une de vos erreurs notées, le jour suivant ajoute 2 questions sur cette erreur. Une erreur est « corrigée » après 3 bonnes réponses de suite. 3. Avancer : sinon, vous passez au jour suivant. La page décide avec ces règles simples, dans votre navigateur. Pas d'IA. Rien n'est envoyé."
-  },
-  recordings: {
-    cahierEcho: {title: "Your cahier · Cours 2 · Répéter (écho), puis shadowing", level: "cahier", source: "Stephen's cahier", url: "https://frederic-meetings-and-calls.netlify.app/", how: "Real MP3 recordings, natural voice, slow and normal. In the cahier: tab 'Cours 2', then the card 'Répéter (écho), puis shadowing'. Start with the slow MP3."},
-    cahierCall: {title: "Your cahier · Cours 2 · Écoute 2 · Un client appelle", level: "cahier", source: "Stephen's cahier", url: "https://frederic-meetings-and-calls.netlify.app/", how: "Real recording, two voices (James and Marc). Normal 0:35, slow 0:51. In the cahier: tab 'Cours 2', then the card 'Écoute 2 · Un client appelle'. The time marks below come from the cahier."},
-    bcDinner: {title: "Meeting people at a dinner", level: "A1", source: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/a1/meeting-people-dinner", how: "Real human recording. No time marks: play the whole recording."},
-    bcBooking: {title: "Booking a table", level: "A1", source: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/a1/booking-table", how: "Real human recording. No time marks: play the whole recording."},
-    bcClass: {title: "The first English class", level: "A1", source: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/a1/first-english-class", how: "Real human recording, one speaker. No time marks: play the whole recording."},
-    bcVoicemail: {title: "A voicemail message", level: "A1", source: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/a1/voicemail-message", how: "Real human recording. No time marks: play the whole recording."},
-    bcMessage: {title: "Leaving a message", level: "A2", source: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/a2/leaving-message", how: "Real human recording. No time marks: play the whole recording."},
-    bcMeeting: {title: "Changing a meeting time", level: "A2", source: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/a2/changing-meeting-time", how: "Real human recording. No time marks: play the whole recording."},
-    bcBriefing: {title: "A morning briefing", level: "A2", source: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/free-resources/listening/a2/morning-briefing", how: "Real human recording, one speaker. No time marks: play the whole recording."}
-  },
-  mistakes: {
-    sales: {label: "sales / sells", fr: "« sales » /seɪlz/ = les ventes (nom). « sells » /selz/ = il ou elle vend (verbe).", items: [
-      {q: "I work in supply chain and ___ .", opts: ["sales", "sells", "sale"]},
-      {q: "My customer ___ its products in Spain.", opts: ["sells", "sales", "sell"]},
-      {q: "Today we look at the ___ process.", opts: ["sales", "sells", "selling of"]},
-      {q: "The ___ team needs the delivery date.", opts: ["sales", "sells", "sell"]},
-      {q: "A competitor ___ the same product.", opts: ["sells", "sales", "sale"]}
-    ]},
-    articles: {label: "a meeting, a customer", fr: "Un nom singulier a besoin de « a » : a meeting, a customer, a consultant. Au pluriel, pas de « a » : meetings, customers.", items: [
-      {q: "I have ___ with the client team on Wednesday.", opts: ["a meeting", "meeting", "a meetings"]},
-      {q: "I'm ___ .", opts: ["a functional consultant", "functional consultant", "the functional consultant of"]},
-      {q: "___ called me about an order.", opts: ["A customer", "Customer", "A customers"]},
-      {q: "I need English for ___ with customers.", opts: ["meetings", "meeting", "a meetings"]},
-      {q: "Can we have ___ next week?", opts: ["a meeting", "meeting", "the meetings"]}
-    ]},
-    agenda: {label: "agenda / schedule", fr: "Faux ami. En anglais, « agenda » = l'ordre du jour d'une réunion (la liste des points). Votre agenda, votre planning = « my schedule ».", items: [
-      {q: "I'm busy on Tuesday. Let me check my ___ .", opts: ["schedule", "agenda", "planning"]},
-      {q: "Here is the ___ for the meeting: first the orders, then the deliveries.", opts: ["agenda", "schedule", "planning"]},
-      {q: "My ___ is full this week. Is next week OK for you?", opts: ["schedule", "agenda", "program"]},
-      {q: "I'll send the ___ before the meeting, with the three points.", opts: ["agenda", "schedule", "diary"]},
-      {q: "The project ___ shows the date of each step.", opts: ["schedule", "agenda", "rendez-vous"]}
-    ]},
-    born: {label: "born on…", fr: "« Je suis né » = I was born (jamais « I am born »). on + jour ou date (on Monday, on the 14th of July). in + mois, année, pays. at + heure.", items: [
-      {q: "Which is correct? (example date only)", opts: ["I was born on the 14th of July.", "I am born the 14th of July.", "I born on 14th July."]},
-      {q: "I was born ___ France.", opts: ["in", "on", "at"]},
-      {q: "We begin ___ March the 13th.", opts: ["on", "in", "at"]},
-      {q: "The meeting is ___ Wednesday ___ ten.", opts: ["on … at", "at … on", "in … at"]},
-      {q: "I ___ in France.", opts: ["was born", "am born", "born"]}
-    ]},
-    ok: {label: "Is that OK for you?", fr: "Pour demander si un horaire convient : « Is that OK for you? ». Pas « very well ». La voix monte à la fin.", items: [
-      {q: "Which question is correct?", opts: ["Is that OK for you?", "It's very well for you?", "Is that good OK for you?"]},
-      {q: "Wednesday at ten. ___", opts: ["Is that OK for you?", "Is it very well for you?", "That is OK for you is?"]},
-      {q: "Is Thursday ___ for you?", opts: ["OK", "very well", "agree"]},
-      {q: "Put the words in order.", opts: ["Is that OK for you?", "Is OK that for you?", "That is OK for you is?"]},
-      {q: "Eleven o'clock French time. Is that OK ___ you?", opts: ["for", "at", "of"]}
-    ]},
-    eldest: {label: "eldest / youngest", fr: "the eldest = l'aîné(e), dans la famille. the youngest = le ou la plus jeune. Pas « most old », pas « most young ».", items: [
-      {q: "In a family with three children, the first child is the ___ .", opts: ["eldest", "youngest", "most old"]},
-      {q: "In a family with three children, the last child is the ___ .", opts: ["youngest", "eldest", "most young"]},
-      {q: "Which is correct?", opts: ["My eldest brother", "My most old brother", "My elder of brother"]},
-      {q: "Marc is 25. He is the ___ consultant in the team.", opts: ["youngest", "eldest of", "most young"]},
-      {q: "'eldest' is the opposite of ___ .", opts: ["youngest", "smallest", "latest"]}
-    ]},
-    work: {label: "I work in supply chain and sales", fr: "I work in + domaine. « supply chain » sans article. « sales » avec un s, /seɪlz/.", items: [
-      {q: "Which is correct?", opts: ["I work in supply chain and sales.", "I work on supply chain and sells.", "I work at supply chain and sale."]},
-      {q: "I ___ in supply chain and sales.", opts: ["work", "working", "am work"]},
-      {q: "I'm a functional consultant. I work ___ supply chain and sales.", opts: ["in", "on", "at"]},
-      {q: "Put the words in order.", opts: ["I work in supply chain and sales.", "I work supply chain in and sales.", "Work I in sales and supply chain."]},
-      {q: "My colleague ___ in supply chain and sales.", opts: ["works", "work", "working"]}
-    ]}
-  },
-  days: [
-    {id: 1, stage: "Echo", title: "Hello, I'm a functional consultant", focus: "First meeting with a client",
-      why: {en: "On 26 Nov you stopped at the echo stage. So we start again there, with the 5 phrases that have real recordings in your cahier. We also fix your recorded mistake 'I work in supply chain and sales'.",
-            fr: "Le 26 novembre, vous vous êtes arrêté à l'étape « écho ». Nous reprenons donc là, avec les 5 phrases qui ont de vrais enregistrements dans votre cahier. Nous corrigeons aussi votre erreur notée : « I work in supply chain and sales »."},
-      phrases: [["Nice to meet you.", "Enchanté."], ["I'm a functional consultant.", "Je suis consultant fonctionnel."], ["I'm based in France.", "Je suis basé en France."], ["I work in supply chain and sales.", "Je travaille dans la supply chain et les ventes."], ["Sorry, can you repeat, please?", "Pardon, pouvez-vous répéter ?"], ["Could you speak more slowly, please?", "Pourriez-vous parler plus lentement ?"]],
-      listening: {rec: "bcDinner", questions: [
-        {q: "Where are they?", opts: ["At a dinner party", "In a video meeting", "At the airport"], fr: "Où sont-ils ?", ref: "whole recording"},
-        {q: "Where did they meet before?", opts: ["At Ben's wedding", "At work", "In a restaurant"], fr: "Où se sont-ils déjà rencontrés ?", ref: "line 5"},
-        {q: "What is the woman's name?", opts: ["Alyssa", "Alison", "Anna"], fr: "Comment s'appelle la femme ? Écoutez bien : Julian se trompe.", ref: "lines 9 to 12"}]},
-      shadowing: {rec: "cahierEcho", fr: "Ce sont les vrais enregistrements MP3 de votre cahier. Le but : être compris, pas imiter un accent.", lines: [
-        {ref: "Cahier MP3 1", text: "Nice to meet you.", tip: "« Nice to MEET you » : le mot fort est « meet »."},
-        {ref: "Cahier MP3 2", text: "I'm a functional consultant.", tip: "« FUNC-tional con-SUL-tant » : accent sur func- et sul-."},
-        {ref: "Cahier MP3 3", text: "I'm based in France.", tip: "« based » se dit comme « béïst »."},
-        {ref: "Cahier MP3 4", text: "Sorry, can you repeat, please?", tip: "Montez la voix à la fin : c'est une question polie."},
-        {ref: "Cahier MP3 5", text: "Could you speak more slowly, please?", tip: "« Could you » se dit presque « coudju »."}]},
-      dictation: ["I'm a functional consultant.", "I'm based in France.", "I work in supply chain and sales."],
-      pairs: [["customer", "client", "same meaning", "client"], ["consultant", "to consult", "same family", "consultant, consulter"], ["based in", "located in", "same meaning", "basé à, situé à"], ["repeat", "say again", "same meaning", "répéter"], ["slowly", "slow", "same family", "lentement, lent"]],
-      mistakes: ["work", "articles", "sales"],
-      speaking: {task: "Introduce yourself to a new client. 3 sentences. Say them aloud 2 times: one time reading, one time without reading.",
-        fr: "Présentez-vous à un nouveau client. 3 phrases. Dites-les à voix haute 2 fois : une fois en lisant, une fois sans lire.",
-        frame: ["I'm a … consultant.", "I work in …", "I'm based in …"],
-        model: ["I'm a functional consultant.", "I work in supply chain and sales.", "I'm based in France."],
-        check: ["I said 'a' before 'functional consultant'.", "I said 'sales' /seɪlz/, not 'sells'.", "I said it one time without reading."]},
-      homework: {en: "Your cahier, tab 'Cours 2', card 'Répéter (écho), puis shadowing': say the 5 phrases 3 times each with the slow MP3. 5 minutes.", fr: "Votre cahier, onglet « Cours 2 », carte « Répéter (écho), puis shadowing » : dites les 5 phrases 3 fois chacune avec le MP3 lent. 5 minutes."}},
-    {id: 2, stage: "Echo", title: "A client calls", focus: "Fix a meeting on the phone: day and time",
-      why: {en: "Listening 2 of your cahier ('Un client appelle') was not done on 26 Nov. It is a real recording with two voices, James and Marc. Today you finish it.",
-            fr: "L'écoute 2 de votre cahier (« Un client appelle ») n'a pas été faite le 26 novembre. C'est un vrai enregistrement à deux voix, James et Marc. Aujourd'hui, vous la terminez."},
-      phrases: [["Can we have a meeting next week?", "Peut-on faire une réunion la semaine prochaine ?"], ["When are you free?", "Quand êtes-vous disponible ?"], ["Sorry, I'm busy on Tuesday.", "Désolé, je suis pris mardi."], ["Is Wednesday OK?", "Mercredi, ça va ?"], ["UK time or French time?", "Heure anglaise ou heure française ?"], ["I'll send an invitation.", "J'envoie une invitation."]],
-      listening: {rec: "cahierCall",
-        task: {en: "1. Open your cahier. Play the slow MP3 (0:51). Do not read. 2. Answer question 1. 3. Play the normal MP3 (0:35). Answer questions 2 and 3.", fr: "1. Ouvrez votre cahier. Lancez le MP3 lent (0:51). Ne lisez pas. 2. Répondez à la question 1. 3. Lancez le MP3 normal (0:35). Répondez aux questions 2 et 3. Écoutez surtout les jours (Tuesday, Wednesday) et les heures (ten, eleven)."},
-        questions: [
-        {q: "What is the call about?", opts: ["A meeting next week", "A problem with an order", "A holiday"], fr: "De quoi parle l'appel ?", ref: "0:06 to 0:09"},
-        {q: "Which day do they choose?", opts: ["Wednesday", "Monday", "Friday"], fr: "Quel jour choisissent-ils ?", ref: "0:14 to 0:21"},
-        {q: "What time is the meeting in France?", opts: ["11:00", "10:00", "12:00"], fr: "À quelle heure en France ? Dix heures au Royaume-Uni = onze heures en France.", ref: "0:26 to 0:30"}]},
-      shadowing: {rec: "cahierCall", fr: "Vous êtes Marc, le consultant. Répétez seulement ses phrases. Dans le cahier, touchez un repère de temps pour écouter le passage.", lines: [
-        {ref: "0:10 to 0:12 · Marc", text: "Yes, of course. When are you free?"},
-        {ref: "0:14 to 0:18 · Marc", text: "Sorry, I'm busy on Tuesday. Is Wednesday OK?"},
-        {ref: "0:21 to 0:25 · Marc", text: "Great. Ten o'clock UK time or French time?"},
-        {ref: "0:30 to 0:32 · Marc", text: "Perfect. I'll send an invitation."}]},
-      dictation: ["Can we have a meeting next week?", "Sorry, I'm busy on Tuesday.", "I'll send an invitation."],
-      pairs: [["free", "available", "same meaning", "libre, disponible"], ["busy", "occupied", "same meaning", "pris, occupé"], ["invitation", "to invite", "same family", "invitation, inviter"], ["meeting", "to meet", "same family", "réunion, rencontrer"], ["call", "to phone", "same meaning", "appeler, téléphoner"]],
-      mistakes: ["ok", "articles", "born"],
-      speaking: {task: "A client calls you. Read the client line. Answer aloud. Do it 2 times: one time with the model open, one time with the model closed.",
-        fr: "Un client vous appelle. Lisez la phrase du client. Répondez à voix haute. Faites-le 2 fois : une fois avec le modèle ouvert, une fois avec le modèle fermé.",
-        turns: [{c: "Can we have a meeting next week?", y: "Say yes. Ask when."}, {c: "Tuesday at ten?", y: "You are busy on Tuesday. Propose Wednesday."}, {c: "Yes, Wednesday at ten is fine.", y: "Check: UK time or French time?"}, {c: "UK time, please. So eleven o'clock in France.", y: "Say you send an invitation."}],
-        model: ["Yes, of course. When are you free?", "Sorry, I'm busy on Tuesday. Is Wednesday OK?", "Great. Ten o'clock UK time or French time?", "Perfect. I'll send an invitation."],
-        check: ["I said 'busy on Tuesday' (on + day).", "I asked 'UK time or French time?'", "I said 'I'll send an invitation' without reading."]},
-      homework: {en: "Your cahier, tab 'Cours 2', card 'Écoute 2 · Un client appelle': play the slow MP3 2 times and read Marc's lines aloud with him. 5 minutes.", fr: "Votre cahier, onglet « Cours 2 », carte « Écoute 2 · Un client appelle » : lancez le MP3 lent 2 fois et lisez les phrases de Marc à voix haute avec lui. 5 minutes."}},
-    {id: 3, stage: "Echo", title: "Is that OK for you?", focus: "Propose a time and change a time",
-      why: {en: "Recorded mistake: 'Is that OK for you?'. In this recording a real speaker says 'Is eight OK for you?' at line 24. First you hear it, then you say it.",
-            fr: "Erreur notée : « Is that OK for you? ». Dans cet enregistrement, une vraie personne dit « Is eight OK for you? » à la ligne 24. D'abord vous l'entendez, ensuite vous le dites."},
-      phrases: [["Are you available for a meeting this week?", "Êtes-vous disponible pour une réunion cette semaine ?"], ["Are you free at 10?", "Vous êtes libre à 10 h ?"], ["Is that OK for you?", "Ça vous convient ?"], ["Can we change the time?", "Peut-on changer l'heure ?"], ["A little bit later, please.", "Un peu plus tard, s'il vous plaît."], ["Perfect, thanks.", "Parfait, merci."]],
-      listening: {rec: "bcBooking", questions: [
-        {q: "What does Jamie want?", opts: ["To book a table", "To order a pizza", "To cancel a meeting"], fr: "Que veut Jamie ? (book a table = réserver une table)", ref: "line 2"},
-        {q: "First call: what time is the table?", opts: ["Half past seven", "Eight o'clock", "Nine o'clock"], fr: "Premier appel : à quelle heure est la table ? (half past seven = sept heures et demie)", ref: "line 13"},
-        {q: "Second call: what is the new time?", opts: ["Eight o'clock", "Six o'clock", "Half past seven"], fr: "Deuxième appel : quelle est la nouvelle heure ? Attention : « six » est le nombre de personnes.", ref: "lines 24 and 25"}]},
-      shadowing: {rec: "bcBooking", fr: "Ce n'est pas le monde du travail, mais ce sont exactement vos phrases pour fixer une heure. Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription.", lines: [
-        {ref: "Line 5 · Staff", text: "And what time would you like?"},
-        {ref: "Line 23 · Jamie", text: "Is it possible to change the time as well?"},
-        {ref: "Line 24 · Staff", text: "Is eight OK for you?"},
-        {ref: "Line 25 · Jamie", text: "Perfect, thanks!"}]},
-      dictation: ["Are you free at ten?", "Is that OK for you?", "Can we change the time?"],
-      pairs: [["OK", "fine", "same meaning", "d'accord, très bien"], ["change", "move", "same meaning", "changer, déplacer (une heure)"], ["book", "reserve", "same meaning", "réserver"], ["possible", "possibility", "same family", "possible, possibilité"], ["late", "later", "same family", "tard, plus tard"]],
-      mistakes: ["ok", "agenda", "articles"],
-      speaking: {task: "Propose a meeting time to a client. 3 sentences. Say them aloud 2 times.",
-        fr: "Proposez un horaire de réunion à un client. 3 phrases. Dites-les à voix haute 2 fois.",
-        frame: ["Are you available for a meeting this week?", "Are you free on … at …?", "Is that OK for you?"],
-        model: ["Are you available for a meeting this week?", "Are you free on Thursday at 10?", "Is that OK for you?"],
-        check: ["I said 'a meeting' with 'a'.", "I said 'Is that OK for you?' (not 'very well').", "My voice went up at the end of the question."]},
-      homework: {en: "This page, Day 3, Step 1: say the 6 phrases without reading. Then your cahier, tab 'Cours 3', card 'Jeu de rôle : proposer un horaire': read 'Useful language' aloud 2 times. 5 minutes.", fr: "Cette page, Jour 3, étape 1 : dites les 6 phrases sans lire. Puis votre cahier, onglet « Cours 3 », carte « Jeu de rôle : proposer un horaire » : lisez « Useful language » à voix haute 2 fois. 5 minutes."}},
-    {id: 4, stage: "Echo", title: "Days, dates and times", focus: "on Monday, at ten, on March the 13th",
-      why: {en: "Two recorded mistakes are about dates and time: 'born on…' and 'agenda vs schedule'. A consultant gives dates in every meeting. This recording is one slow speaker with many days, dates and times.",
-            fr: "Deux erreurs notées concernent les dates et le temps : « born on… » et « agenda / schedule ». Un consultant donne des dates dans chaque réunion. Cet enregistrement : une seule personne, lente, avec beaucoup de jours, de dates et d'heures."},
-      phrases: [["The meeting is on Monday.", "La réunion est lundi."], ["We start at ten o'clock.", "Nous commençons à dix heures."], ["The meeting lasts one hour.", "La réunion dure une heure."], ["We begin on March the 13th.", "Nous commençons le 13 mars."], ["Let me check my schedule.", "Je regarde mon agenda (mon planning)."], ["I was born on …", "Je suis né le … (dites votre date)", "I was born on"]],
-      listening: {rec: "bcClass", questions: [
-        {q: "Which days is the class?", opts: ["Monday and Wednesday", "Tuesday and Thursday", "Friday only"], fr: "Quels jours a lieu le cours ?", ref: "paragraph 3"},
-        {q: "What time does the class begin?", opts: ["4.30 p.m.", "6 p.m.", "9 a.m."], fr: "À quelle heure commence le cours ?", ref: "paragraph 3"},
-        {q: "When does the course begin?", opts: ["On March the 13th", "On May the 20th", "On Friday at 6 p.m."], fr: "Quand commence la formation ?", ref: "paragraph 5"}]},
-      shadowing: {rec: "bcClass", fr: "Une seule personne parle. Numéro de paragraphe = chaque bloc de la transcription, compté depuis le début. Écoutez « on » devant les jours et les dates.", lines: [
-        {ref: "Paragraph 3", text: "Please arrive on time, OK?"},
-        {ref: "Paragraph 5", text: "We begin next week, on March the 13th."},
-        {ref: "Paragraph 7", text: "See you next Monday!"}]},
-      dictation: ["We begin on March the thirteenth.", "Let me check my schedule.", "The meeting is on Wednesday at eleven."],
-      pairs: [["begin", "start", "same meaning", "commencer"], ["end", "finish", "same meaning", "finir, terminer"], ["schedule", "timetable", "same meaning", "planning, emploi du temps"], ["arrive", "arrival", "same family", "arriver, arrivée"], ["week", "weekly", "same family", "semaine, hebdomadaire"]],
-      mistakes: ["born", "agenda", "eldest"],
-      speaking: {task: "Say 3 true sentences about you, with dates. Say them aloud 2 times.",
-        fr: "Dites 3 phrases vraies sur vous, avec des dates. Dites-les à voix haute 2 fois. Le modèle est seulement un exemple : utilisez vos vraies dates.",
-        frame: ["I was born on … (day and month).", "My next meeting is on … at …", "This week, my schedule is …"],
-        model: ["I was born on the 14th of July. (example only)", "My next meeting is on Monday at ten.", "This week, my schedule is full."],
-        check: ["I said 'I was born', not 'I am born'.", "I said 'on' + day and 'at' + hour.", "I said 'schedule' for my planning, not 'agenda'."]},
-      homework: {en: "This page, Day 4, Step 7: tomorrow morning, say your 3 sentences again without reading. 3 minutes.", fr: "Cette page, Jour 4, étape 7 : demain matin, redites vos 3 phrases sans lire. 3 minutes."}},
-    {id: 5, stage: "Speaking", title: "A voicemail for a client", focus: "Ask for information and a call back",
-      why: {en: "In your new consulting job, the client does not always answer the phone. Today you move from echo to your first real speaking task: a voicemail of 4 sentences. The recording is A1 and slow, so you can copy it.",
-            fr: "Dans votre nouveau poste de consultant, le client ne répond pas toujours au téléphone. Aujourd'hui, vous passez de l'écho à votre première vraie tâche orale : un message vocal de 4 phrases. L'enregistrement est de niveau A1 et lent : vous pouvez le copier."},
-      phrases: [["Hello, this is Frédéric, your SAP consultant.", "Bonjour, c'est Frédéric, votre consultant SAP."], ["I'm calling about the meeting.", "J'appelle au sujet de la réunion."], ["I need some information on the orders.", "J'ai besoin d'informations sur les commandes. (« information » : jamais de s)"], ["Could you please call me back?", "Pourriez-vous me rappeler ?"], ["My phone number is …", "Mon numéro de téléphone est le …", "My phone number is"], ["I look forward to hearing from you.", "Dans l'attente de votre réponse. (formule de fin, à apprendre en bloc)"]],
-      listening: {rec: "bcVoicemail", questions: [
-        {q: "Who leaves the message?", opts: ["Marina Silva", "John", "Alex"], fr: "Qui laisse le message ?", ref: "paragraph 2"},
-        {q: "What does she need?", opts: ["Information on the new products", "A meeting next week", "A new phone number"], fr: "De quoi a-t-elle besoin ?", ref: "paragraph 3"},
-        {q: "What must John send by email?", opts: ["A brochure and the prices", "An invitation", "An invoice"], fr: "Que doit envoyer John par e-mail ?", ref: "paragraph 4"}]},
-      shadowing: {rec: "bcVoicemail", fr: "Numéro de paragraphe = chaque bloc de la transcription, compté depuis le début. Paragraphe 1 = John, puis Marina.", lines: [
-        {ref: "Paragraph 1 · John", text: "Thanks for calling."},
-        {ref: "Paragraph 3 · Marina", text: "I need some information on your new products."},
-        {ref: "Paragraph 3 · Marina", text: "Could you please call me when you are back in the office?"},
-        {ref: "Paragraph 5 · Marina", text: "I look forward to hearing from you."}]},
-      dictation: ["This is Frédéric, your SAP consultant.", "I need some information on the orders.", "Could you please call me back?"],
-      pairs: [["information", "to inform", "same family", "information, informer"], ["product", "production", "same family", "produit, production"], ["call back", "phone again", "same meaning", "rappeler"], ["help", "assist", "same meaning", "aider"], ["colleague", "co-worker", "same meaning", "collègue"]],
-      mistakes: ["articles", "sales", "work"],
-      speaking: {task: "Leave a voicemail for a client. 4 sentences. Say it aloud 2 times. Speak slowly and clearly.",
-        fr: "Laissez un message vocal à un client. 4 phrases. Dites-le à voix haute 2 fois. Parlez lentement et clairement.",
-        frame: ["Hello, this is …, your SAP consultant.", "I'm calling about …", "I need some information on …", "Could you please call me back? Thank you."],
-        model: ["Hello, this is Frédéric, your SAP consultant.", "I'm calling about the meeting on Wednesday.", "I need some information on the customer orders.", "Could you please call me back? Thank you."],
-        check: ["I said 'information' with no 's'.", "I said 'Could you please call me back?'", "I spoke for 15 seconds without stopping."]},
-      homework: {en: "This page, Day 5, Step 7: say your voicemail 2 times, one time slowly and one time at normal speed. 4 minutes.", fr: "Cette page, Jour 5, étape 7 : dites votre message vocal 2 fois, une fois lentement et une fois à vitesse normale. 4 minutes."}},
-    {id: 6, stage: "Speaking", title: "The sales department", focus: "Leave a message with a colleague",
-      why: {en: "Recorded mistake: sales vs sells. Line 1 of this recording says 'the sales department', so you hear the right sound from a real speaker. It is your first A2 recording: the same phone situation as Day 5, a little faster.",
-            fr: "Erreur notée : sales / sells. La ligne 1 de cet enregistrement dit « the sales department » : vous entendez le bon son, dit par une vraie personne. C'est votre premier enregistrement A2 : la même situation au téléphone que le Jour 5, un peu plus rapide."},
-      phrases: [["Hello, this is Frédéric speaking.", "Bonjour, Frédéric à l'appareil."], ["Is Sarah there, please?", "Est-ce que Sarah est là, s'il vous plaît ?"], ["Could you take a message, please?", "Pourriez-vous prendre un message ?"], ["It's about the SAP project.", "C'est au sujet du projet SAP."], ["I need the new sales figures.", "J'ai besoin des nouveaux chiffres de vente."], ["Please ask her to call me back.", "Demandez-lui de me rappeler, s'il vous plaît."]],
-      listening: {rec: "bcMessage", questions: [
-        {q: "Which department answers the phone?", opts: ["The sales department", "The IT department", "The bank"], fr: "Quel service répond au téléphone ? (department = service)", ref: "line 1"},
-        {q: "Where is Maria?", opts: ["On her lunch break", "In a meeting", "On holiday"], fr: "Où est Maria ?", ref: "line 3"},
-        {q: "What does Peter need?", opts: ["The new project figures", "A new phone", "An invitation"], fr: "De quoi Peter a-t-il besoin ? (figures = chiffres)", ref: "line 10"}]},
-      shadowing: {rec: "bcMessage", fr: "Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription. Ligne 1 : écoutez « sales » /seɪlz/, avec le son de « day ».", lines: [
-        {ref: "Line 1 · Jane", text: "Hello, this is the sales department."},
-        {ref: "Line 4 · Peter", text: "Could you take a message, please?"},
-        {ref: "Line 10 · Peter", text: "I need the new project figures."},
-        {ref: "Line 19 · Jane", text: "I'll tell her you called."}]},
-      dictation: ["Hello, this is the sales department.", "My customer sells its products in Spain.", "I need the new sales figures."],
-      pairs: [["sales", "to sell", "same family", "les ventes, vendre"], ["figures", "numbers", "same meaning", "chiffres"], ["at the moment", "now", "same meaning", "en ce moment, maintenant"], ["speak", "talk", "same meaning", "parler"], ["department", "team", "same meaning", "service, équipe (attention : « service » en français = department)"]],
-      mistakes: ["sales", "work", "ok"],
-      speaking: {task: "You call the client. Sarah is not in the office. Leave a message with her colleague. 5 sentences. Say them aloud 2 times.",
-        fr: "Vous appelez le client. Sarah n'est pas au bureau. Laissez un message à son collègue. 5 phrases. Dites-les à voix haute 2 fois.",
-        frame: ["Hello, this is … speaking. Is … there, please?", "Could you take a message, please?", "It's about …", "I need …", "Please ask her to call me back."],
-        model: ["Hello, this is Frédéric speaking. Is Sarah there, please?", "Could you take a message, please?", "It's about the SAP project.", "I need the new sales figures.", "Please ask her to call me back. Thank you."],
-        check: ["I said 'sales figures' with /seɪlz/.", "I said 'Could you take a message, please?'", "I said the 5 sentences without reading."]},
-      homework: {en: "Your cahier, tab 'Cours 3', card 'Prononciation · sales / sells / based': listen and repeat each word 5 times. 3 minutes.", fr: "Votre cahier, onglet « Cours 3 », carte « Prononciation · sales / sells / based » : écoutez et répétez chaque mot 5 fois. 3 minutes."}},
-    {id: 7, stage: "Speaking", title: "Move a meeting", focus: "Ask politely to change a meeting time",
-      why: {en: "In Cours 3 you proposed a time ('Are you free at 10?'). The next step in a real project is to change a meeting time politely. Two colleagues do it in this recording. Today: the first half only, lines 1 to 7.",
-            fr: "Au cours 3, vous avez proposé un horaire (« Are you free at 10? »). L'étape suivante dans un vrai projet : changer poliment l'heure d'une réunion. Deux collègues le font dans cet enregistrement. Aujourd'hui : la première moitié seulement, lignes 1 à 7."},
-      phrases: [["Do you have a minute?", "Vous avez une minute ?"], ["I have a problem with the time.", "J'ai un problème avec l'horaire."], ["Would it be possible to move the meeting?", "Serait-il possible de déplacer la réunion ?"], ["Could we make it 9 o'clock?", "Pourrait-on la mettre à 9 heures ?"], ["Is that OK for you?", "Ça vous convient ?"], ["That works for me.", "Ça me convient."]],
-      listening: {rec: "bcMeeting",
-        task: {en: "1. Open the recording. Play the whole recording 1 time. Do not read. 2. Answer question 1. 3. Play it again. Listen to the first half (lines 1 to 7). Answer questions 2 and 3.", fr: "1. Ouvrez l'enregistrement. Écoutez-le en entier 1 fois, sans lire. 2. Répondez à la question 1. 3. Réécoutez. Concentrez-vous sur la première moitié (lignes 1 à 7). Répondez aux questions 2 et 3."},
-        questions: [
-        {q: "Which day is the meeting?", opts: ["Next Tuesday", "Next Friday", "Tomorrow"], fr: "Quel jour est la réunion ?", ref: "line 1"},
-        {q: "What is Lucy's problem?", opts: ["The time", "The room", "The report"], fr: "Quel est le problème de Lucy ?", ref: "line 3"},
-        {q: "What is the new time?", opts: ["9 o'clock", "11 o'clock", "1 p.m."], fr: "Quelle est la nouvelle heure ? Attention : 11 h est l'ancienne heure.", ref: "lines 5 and 6"}]},
-      shadowing: {rec: "bcMeeting", fr: "Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription. La ligne 1 est longue : faites-la en deux morceaux.", lines: [
-        {ref: "Line 1 · Lucy", text: "Do you have a minute to talk about the meeting next Tuesday?"},
-        {ref: "Line 3 · Lucy", text: "Would it be possible to move it?"},
-        {ref: "Line 5 · Lucy", text: "Could we make it 9 o'clock?"},
-        {ref: "Line 6 · Anna", text: "No problem."}]},
-      dictation: ["Would it be possible to move the meeting?", "Could we make it nine o'clock?", "I have a meeting with a customer at twelve."],
-      pairs: [["move", "change the time", "same meaning", "déplacer (une réunion)"], ["postpone", "make it later", "same meaning", "reporter"], ["bring forward", "make it earlier", "same meaning", "avancer"], ["suit", "be OK for", "same meaning", "convenir à"], ["problem", "issue", "same meaning", "problème"]],
-      mistakes: ["ok", "agenda", "articles"],
-      speaking: {task: "Ask a client to move a meeting. 5 sentences. Say them aloud 2 times.",
-        fr: "Demandez à un client de déplacer une réunion. 5 phrases. Dites-les à voix haute 2 fois.",
-        frame: ["Do you have a minute?", "I have a problem with the time on …", "Would it be possible to move the meeting?", "Could we make it …?", "Is that OK for you?"],
-        model: ["Do you have a minute?", "I have a problem with the time on Tuesday.", "Would it be possible to move the meeting?", "Could we make it 9 o'clock?", "Is that OK for you?"],
-        check: ["I said 'Would it be possible to move the meeting?'", "I said 'on Tuesday' (on + day).", "I finished with 'Is that OK for you?'"]},
-      homework: {en: "This page, Day 7, Step 3: open the recording again and shadow lines 3 and 5, 5 times each. 5 minutes.", fr: "Cette page, Jour 7, étape 3 : rouvrez l'enregistrement et faites le shadowing des lignes 3 et 5, 5 fois chacune. 5 minutes."}},
-    {id: 8, stage: "Speaking", title: "The agenda", focus: "Present the points of a meeting and confirm",
-      why: {en: "Recorded mistake: agenda vs schedule (false friend). At line 8 of this recording, 'agenda' has its real English meaning: the list of points for a meeting. It is the second half of the Day 7 recording, so you already know the voices.",
-            fr: "Erreur notée : agenda / schedule (faux ami). À la ligne 8 de cet enregistrement, « agenda » a son vrai sens anglais : la liste des points d'une réunion. C'est la deuxième moitié de l'enregistrement du Jour 7 : vous connaissez déjà les voix."},
-      phrases: [["Here is the agenda for the meeting.", "Voici l'ordre du jour de la réunion."], ["Did you get the agenda?", "Avez-vous reçu l'ordre du jour ?"], ["First, the sales process. Then, the deliveries.", "D'abord, le processus de vente. Ensuite, les livraisons."], ["My presentation is ready.", "Ma présentation est prête."], ["I'll send an email to confirm.", "J'envoie un e-mail pour confirmer."], ["I'll send an updated invitation.", "J'envoie une invitation mise à jour."]],
-      listening: {rec: "bcMeeting",
-        task: {en: "1. Open the recording. Play the whole recording 1 time. Do not read. 2. Listen to the second half (lines 8 to 16). Answer question 1. 3. Play it again. Answer questions 2 and 3.", fr: "1. Ouvrez l'enregistrement. Écoutez-le en entier 1 fois, sans lire. 2. Concentrez-vous sur la deuxième moitié (lignes 8 à 16). Répondez à la question 1. 3. Réécoutez. Répondez aux questions 2 et 3."},
-        questions: [
-        {q: "What did Anna send out?", opts: ["The agenda", "The invoice", "The report"], fr: "Qu'est-ce qu'Anna a envoyé ?", ref: "line 8"},
-        {q: "Is Lucy's report ready?", opts: ["Yes, it is ready", "No, she needs help", "She has no report"], fr: "Le rapport de Lucy est-il prêt ?", ref: "line 9"},
-        {q: "Who tells everyone about the new time?", opts: ["Anna, by email", "Lucy, by phone", "Sven"], fr: "Qui prévient tout le monde du nouvel horaire ?", ref: "line 12"}]},
-      shadowing: {rec: "bcMeeting", fr: "Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription. Ligne 8 : « agenda » se dit « a-DJEN-da ».", lines: [
-        {ref: "Line 8 · Anna", text: "Did you get the agenda I sent out?"},
-        {ref: "Line 9 · Lucy", text: "My report is ready."},
-        {ref: "Line 14 · Anna", text: "I'm happy that works for you."}]},
-      dictation: ["Here is the agenda for the meeting.", "My schedule is full this week.", "I'll send an email to confirm."],
-      pairs: [["agenda", "list of points", "same meaning", "ordre du jour"], ["confirm", "confirmation", "same family", "confirmer, confirmation"], ["report", "to report", "same family", "rapport, rapporter"], ["prepare", "preparation", "same family", "préparer, préparation"], ["cancel", "cancellation", "same family", "annuler, annulation"]],
-      mistakes: ["agenda", "born", "eldest"],
-      speaking: {task: "Present the agenda of a meeting. 3 sentences and 1 question. Say them aloud 2 times.",
-        fr: "Présentez l'ordre du jour d'une réunion. 3 phrases et 1 question. Dites-les à voix haute 2 fois.",
-        frame: ["Here is the agenda for today.", "First, …", "Then, …", "Is that OK for you?"],
-        model: ["Here is the agenda for today.", "First, the sales process.", "Then, the deliveries.", "Is that OK for you?"],
-        check: ["I said 'agenda' for the points of the meeting.", "I said 'First' and 'Then'.", "I finished with 'Is that OK for you?'"]},
-      homework: {en: "This page, Day 8, Step 7, writing box: write the agenda of your next real meeting in English, 3 points. Show it to Stephen. 5 minutes.", fr: "Cette page, Jour 8, étape 7, zone d'écriture : écrivez en anglais l'ordre du jour de votre prochaine vraie réunion, 3 points. Montrez-le à Stephen. 5 minutes."}},
-    {id: 9, stage: "Speaking", title: "First the order, then the delivery", focus: "Explain a supply-chain process to a client",
-      why: {en: "Your job is to explain processes to the client. In your cahier, Marc says: 'First, the customer order. Then, the delivery.' Today you build this into 4 sentences with your supply-chain words. You also shadow the whole client call of Day 2.",
-            fr: "Votre métier : expliquer des processus au client. Dans votre cahier, Marc dit : « First, the customer order. Then, the delivery. » Aujourd'hui, vous en faites 4 phrases avec vos mots de la supply chain. Vous faites aussi le shadowing de tout l'appel client du Jour 2."},
-      phrases: [["Today we look at the sales process.", "Aujourd'hui, nous regardons le processus de vente."], ["First, the customer order.", "D'abord, la commande client."], ["Then, the delivery.", "Ensuite, la livraison."], ["After that, the invoice.", "Après cela, la facture."], ["Can you see my screen?", "Vous voyez mon écran ?"], ["Is that clear?", "C'est clair ?"]],
-      listening: {rec: "bcVoicemail",
-        task: {en: "You know this recording from Day 5. Today, listen like a consultant: take notes. 1. Play the whole recording 1 time. Do not read. 2. Answer the 3 questions. 3. Play it again to check.", fr: "Vous connaissez cet enregistrement (Jour 5). Aujourd'hui, écoutez comme un consultant : prenez des notes. 1. Écoutez en entier 1 fois, sans lire. 2. Répondez aux 3 questions. 3. Réécoutez pour vérifier."},
-        questions: [
-        {q: "Which company does Marina call from?", opts: ["Old Time Toys", "Gino's", "The sales department"], fr: "De quelle entreprise Marina appelle-t-elle ?", ref: "paragraph 2"},
-        {q: "Who gave Marina the phone number?", opts: ["John's colleague, Alex", "Her manager", "A customer"], fr: "Qui a donné le numéro de téléphone à Marina ?", ref: "paragraph 2"},
-        {q: "When must John call?", opts: ["When he is back in the office", "Tomorrow at ten", "Next week"], fr: "Quand John doit-il appeler ?", ref: "paragraph 3"}]},
-      shadowing: {rec: "cahierCall", fr: "Jour 2 : vous avez répété les phrases de Marc. Aujourd'hui : tout l'appel, les deux voix, en même temps que l'enregistrement. D'abord le MP3 lent (0:51), puis le MP3 normal (0:35).", lines: [
-        {ref: "0:00 to 0:09 · James and Marc", text: "Hello Marc, it's James, from the client team. / Hello James. How are you? / Fine, thanks. Can we have a meeting next week?"},
-        {ref: "0:10 to 0:21 · Marc and James", text: "Yes, of course. When are you free? / Tuesday at ten? / Sorry, I'm busy on Tuesday. Is Wednesday OK? / Yes, Wednesday at ten is fine."},
-        {ref: "0:21 to 0:34 · Marc and James", text: "Great. Ten o'clock UK time or French time? / UK time, please. So eleven o'clock in France. / Perfect. I'll send an invitation. / Thank you. Bye!"}]},
-      dictation: ["First, the customer order.", "After that, we send the invoice.", "The supplier delivers the stock on Monday."],
-      pairs: [["order", "to order", "same family", "commande, commander"], ["delivery", "to deliver", "same family", "livraison, livrer"], ["supplier", "to supply", "same family", "fournisseur, fournir (comme dans « supply chain »)"], ["invoice", "bill", "same meaning", "facture"], ["stock", "inventory", "same meaning", "stock"]],
-      mistakes: ["sales", "articles", "work"],
-      speaking: {task: "Explain a process to a client. 5 sentences. Use: First, Then, After that, Finally. Say it aloud 2 times.",
-        fr: "Expliquez un processus à un client. 5 phrases. Utilisez : First, Then, After that, Finally (d'abord, ensuite, après cela, enfin). Dites-le à voix haute 2 fois.",
-        frame: ["Today we look at the … process.", "First, …", "Then, …", "After that, …", "Finally, …"],
-        model: ["Today we look at the sales process.", "First, the customer sends an order.", "Then, we check the stock.", "After that, we deliver the products.", "Finally, we send the invoice."],
-        check: ["I said First, Then, After that, Finally.", "I said 'an order' and 'the invoice' with the article.", "I spoke slowly and I did not stop."]},
-      homework: {en: "This page, Day 9, Step 7, writing box: explain one real process from your work in 4 sentences (First, Then, After that, Finally). 5 minutes.", fr: "Cette page, Jour 9, étape 7, zone d'écriture : expliquez un vrai processus de votre travail en 4 phrases (First, Then, After that, Finally). 5 minutes."}},
-    {id: 10, stage: "Speaking", title: "Open a meeting", focus: "A short update: two points and questions",
-      why: {en: "In a consulting job you open meetings and give short updates. This recording is one person speaking to a team, like you in a meeting. It is the hardest recording so far, so the task is small: catch 3 facts and copy 4 short sentences.",
-            fr: "Dans un poste de consultant, vous ouvrez des réunions et vous donnez de courtes informations. Dans cet enregistrement, une seule personne parle à une équipe, comme vous en réunion. C'est l'enregistrement le plus difficile jusqu'ici : la tâche est donc petite, trouver 3 faits et copier 4 phrases courtes."},
-      phrases: [["Hello everyone. Thank you for your time.", "Bonjour à tous. Merci pour votre temps."], ["I'll keep this meeting short.", "Cette réunion sera courte."], ["I have two points today.", "J'ai deux points aujourd'hui."], ["First, the stock. Second, the delivery dates.", "Premièrement, le stock. Deuxièmement, les dates de livraison."], ["We found a solution.", "Nous avons trouvé une solution."], ["Are there any questions?", "Y a-t-il des questions ?"]],
-      listening: {rec: "bcBriefing",
-        task: {en: "This one is harder. It is normal if you do not understand everything. 1. Play the whole recording 1 time. Do not read. 2. Answer question 1. 3. Play it 2 more times. Answer questions 2 and 3.", fr: "Celui-ci est plus difficile. C'est normal de ne pas tout comprendre. 1. Écoutez en entier 1 fois, sans lire. 2. Répondez à la question 1. 3. Réécoutez 2 fois. Répondez aux questions 2 et 3."},
-        questions: [
-        {q: "Who is leaving at the end of this week?", opts: ["The head of department", "The sales manager", "A customer"], fr: "Qui part à la fin de la semaine ? (head of department = chef de service)", ref: "paragraph 1"},
-        {q: "What is closed next month?", opts: ["The staff car park", "The canteen", "The office"], fr: "Qu'est-ce qui est fermé le mois prochain ? (car park = parking)", ref: "paragraph 2"},
-        {q: "How do you pay in the canteen now?", opts: ["With a smartphone or the company ID card", "With cash", "By bank transfer"], fr: "Comment paie-t-on à la cantine maintenant ? (cash = espèces)", ref: "paragraph 4"}]},
-      shadowing: {rec: "bcBriefing", fr: "Numéro de paragraphe = chaque bloc de la transcription, compté depuis le début. Ce sont 4 phrases courtes pour ouvrir et fermer une réunion.", lines: [
-        {ref: "Paragraph 1", text: "I'll keep this briefing quick."},
-        {ref: "Paragraph 2", text: "I have two more quick points."},
-        {ref: "Paragraph 3", text: "Don't worry, we've found a solution."},
-        {ref: "Paragraph 5", text: "Are there any questions?"}]},
-      dictation: ["I have two points today.", "We found a solution.", "Are there any questions?"],
-      pairs: [["management", "to manage", "same family", "direction, gérer"], ["solution", "to solve", "same family", "solution, résoudre"], ["improvement", "to improve", "same family", "amélioration, améliorer"], ["quick", "fast", "same meaning", "rapide"], ["point", "item", "same meaning", "point (de l'ordre du jour)"]],
-      mistakes: ["agenda", "eldest", "born"],
-      speaking: {task: "Open a meeting with a client team. 6 short sentences, about 30 seconds. Say it aloud 2 times.",
-        fr: "Ouvrez une réunion avec l'équipe du client. 6 phrases courtes, environ 30 secondes. Dites-le à voix haute 2 fois.",
-        frame: ["Hello everyone. Thank you for your time.", "I'll keep this meeting short.", "I have two points today.", "First, …", "Second, …", "Are there any questions?"],
-        model: ["Hello everyone. Thank you for your time.", "I'll keep this meeting short.", "I have two points today.", "First, the stock.", "Second, the delivery dates.", "Are there any questions?"],
-        check: ["I said 'I have two points today'.", "I said 'First' and 'Second'.", "I spoke for 30 seconds without reading."]},
-      homework: {en: "This page, Day 10, Step 7: say your meeting opening 3 times, standing up. 3 minutes.", fr: "Cette page, Jour 10, étape 7 : dites votre ouverture de réunion 3 fois, debout. 3 minutes."}},
-    {id: 11, stage: "Role-play", title: "Role-play: the client call", focus: "A full call to fix a meeting",
-      why: {en: "The role-play 'un appel client' of your cahier was not done on 26 Nov. You now have all the phrases (Days 2, 3 and 7). Today you play it. You also listen to the Day 7 recording one more time, with no reading, to hear your progress.",
-            fr: "Le jeu de rôle « un appel client » de votre cahier n'a pas été fait le 26 novembre. Vous avez maintenant toutes les phrases (Jours 2, 3 et 7). Aujourd'hui, vous le jouez. Vous réécoutez aussi l'enregistrement du Jour 7, sans lire, pour entendre vos progrès."},
-      phrases: [["Hello, how are you?", "Bonjour, comment allez-vous ?"], ["Are you available for a meeting this week?", "Êtes-vous disponible pour une réunion cette semaine ?"], ["Sorry, I'm busy on Monday. Is Thursday OK?", "Désolé, je suis pris lundi. Jeudi, ça va ?"], ["Two o'clock UK time or French time?", "Deux heures, heure anglaise ou heure française ?"], ["So three o'clock in France.", "Donc trois heures en France."], ["Perfect. I'll send an invitation.", "Parfait. J'envoie une invitation."]],
-      listening: {rec: "bcMeeting",
-        task: {en: "You know this recording (Days 7 and 8). Today: no reading at all. 1. Play the whole recording 1 time. 2. Answer the 3 questions. 3. Play it again to check.", fr: "Vous connaissez cet enregistrement (Jours 7 et 8). Aujourd'hui : sans lire du tout. 1. Écoutez en entier 1 fois. 2. Répondez aux 3 questions. 3. Réécoutez pour vérifier."},
-        questions: [
-        {q: "Why does Lucy want 9 o'clock?", opts: ["She has another meeting at 12", "She is on holiday", "The room is closed"], fr: "Pourquoi Lucy veut-elle 9 heures ?", ref: "line 5"},
-        {q: "What will Anna send to everyone?", opts: ["An email with an updated invite", "The report", "The invoice"], fr: "Qu'est-ce qu'Anna va envoyer à tout le monde ?", ref: "line 12"},
-        {q: "Do they cancel the meeting?", opts: ["No, they only change the time", "Yes, they cancel it", "Yes, Lucy cannot come"], fr: "Annulent-ils la réunion ?", ref: "line 14"}]},
-      shadowing: {rec: "bcBooking", fr: "Vous connaissez cet enregistrement (Jour 3). Aujourd'hui, shadowing complet : parlez en même temps que la voix, sans pause. Numéro de ligne = chaque prise de parole.", lines: [
-        {ref: "Line 22 · Staff", text: "Is that OK?"},
-        {ref: "Line 23 · Jamie", text: "Is it possible to change the time as well?"},
-        {ref: "Line 24 · Staff", text: "Is eight OK for you?"}]},
-      dictation: ["Are you available for a meeting this week?", "Two o'clock UK time or French time?", "So three o'clock in France."],
-      pairs: [["arrange", "organise", "same meaning", "organiser"], ["check", "verify", "same meaning", "vérifier"], ["available", "availability", "same family", "disponible, disponibilité"], ["propose", "suggest", "same meaning", "proposer"], ["busy", "not free", "same meaning", "pris, pas libre"]],
-      mistakes: ["ok", "sales", "agenda"],
-      speaking: {task: "Role-play. An English client calls you to fix a video meeting next week. Read each client line. Answer aloud. Play it 2 times: the second time, close the model.",
-        fr: "Jeu de rôle (situation fictive de votre cahier). Un client anglais vous appelle pour fixer une réunion en visio la semaine prochaine. Lisez chaque phrase du client. Répondez à voix haute. Jouez-le 2 fois : la deuxième fois, fermez le modèle.",
-        turns: [{c: "Hello, it's Anna from the client team. Can we have a meeting next week?", y: "Say yes. Ask when she is free."}, {c: "Monday at two?", y: "You are busy on Monday. Propose Thursday."}, {c: "Thursday at two is fine.", y: "Check: UK time or French time?"}, {c: "UK time.", y: "Say the French time. Say you send an invitation."}],
-        model: ["Yes, of course. When are you free?", "Sorry, I'm busy on Monday. Is Thursday OK?", "Two o'clock UK time or French time?", "So three o'clock in France. Perfect, I'll send an invitation."],
-        check: ["I played it one time without the model.", "I said 'busy on Monday' (on + day).", "I said the French time and 'I'll send an invitation'."]},
-      homework: {en: "Your cahier, tab 'Cours 2', card 'Facultatif · Jeu de rôle : un appel client': open the model exchange and read role A aloud 2 times. 5 minutes.", fr: "Votre cahier, onglet « Cours 2 », carte « Facultatif · Jeu de rôle : un appel client » : ouvrez le modèle et lisez le rôle A à voix haute 2 fois. 5 minutes."}},
-    {id: 12, stage: "Role-play", title: "Role-play: your first client meeting", focus: "From hello to the next invitation",
-      why: {en: "Last day of this bank: your first meeting with a client, from 'Nice to meet you' to the next invitation. The drill checks your 7 recorded mistakes one last time. You listen to the Day 6 recording again with no help, to measure your progress.",
-            fr: "Dernier jour de cette série : votre première réunion avec un client, de « Nice to meet you » à la prochaine invitation. L'exercice vérifie vos 7 erreurs notées une dernière fois. Vous réécoutez l'enregistrement du Jour 6 sans aide, pour mesurer vos progrès."},
-      phrases: [["Nice to meet you. I'm Frédéric, your SAP consultant.", "Enchanté. Je suis Frédéric, votre consultant SAP."], ["I work in supply chain and sales.", "Je travaille dans la supply chain et les ventes."], ["Here is the agenda: two points.", "Voici l'ordre du jour : deux points."], ["Can you explain your process, please?", "Pouvez-vous expliquer votre processus ?"], ["Sorry, could you speak more slowly, please?", "Pardon, pourriez-vous parler plus lentement ?"], ["Is next Wednesday OK for you?", "Mercredi prochain, ça vous convient ?"]],
-      listening: {rec: "bcMessage",
-        task: {en: "You know this recording from Day 6. Today: no reading, no French help first. 1. Play the whole recording 1 time. 2. Answer the 3 questions. 3. Play it again to check.", fr: "Vous connaissez cet enregistrement (Jour 6). Aujourd'hui : sans lire, et sans aide en français au début. 1. Écoutez en entier 1 fois. 2. Répondez aux 3 questions. 3. Réécoutez pour vérifier."},
-        questions: [
-        {q: "Which project is the call about?", opts: ["The PXO project", "The SAP project", "The sales project"], fr: "De quel projet parle l'appel ?", ref: "line 10"},
-        {q: "What does Peter give after his phone number?", opts: ["His email address", "His office address", "His schedule"], fr: "Que donne Peter après son numéro de téléphone ?", ref: "lines 12 to 14"},
-        {q: "What will Jane do?", opts: ["Tell Maria that Peter called", "Send the figures to Peter", "Call the customer"], fr: "Que va faire Jane ?", ref: "line 19"}]},
-      shadowing: {rec: "bcMessage", fr: "Shadowing complet : parlez en même temps que la voix, sans pause. Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription.", lines: [
-        {ref: "Line 1 · Jane", text: "Hello, this is the sales department."},
-        {ref: "Line 10 · Peter", text: "I need the new project figures."},
-        {ref: "Line 15 · Jane", text: "Can I read that back to you?"},
-        {ref: "Line 19 · Jane", text: "I'll tell her you called."}]},
-      dictation: ["I work in supply chain and sales.", "Can you explain your process, please?", "Is next Wednesday OK for you?"],
-      pairs: [["need", "requirement", "same meaning", "besoin, exigence"], ["explain", "explanation", "same family", "expliquer, explication"], ["present", "presentation", "same family", "présenter, présentation"], ["train", "training", "same family", "former, formation"], ["use", "user", "same family", "utiliser, utilisateur"]],
-      mistakes: ["work", "articles", "sales", "agenda", "ok", "born", "eldest"],
-      speaking: {task: "Role-play. First video meeting with Sarah, the project manager on the client side. Read each client line. Answer aloud. Play it 2 times: the second time, close the model.",
-        fr: "Jeu de rôle (situation fictive, avec Sarah de votre cahier). Première réunion en visio avec Sarah, cheffe de projet chez le client. Lisez chaque phrase du client. Répondez à voix haute. Jouez-le 2 fois : la deuxième fois, fermez le modèle.",
-        turns: [{c: "Hello, I'm Sarah. I'm the project manager on the client side.", y: "Greet her. Say your name, your job and your field."}, {c: "Nice to meet you too. Where are you based?", y: "Answer. Ask 'And you?'"}, {c: "I'm in Manchester, in England. What is the agenda today?", y: "Give 2 points: First, Then."}, {c: "OK. We send the invoice after the delivery, normally in two days, sometimes three.", y: "She speaks fast. Ask her to speak more slowly."}, {c: "Of course. We send the invoice after the delivery.", y: "Say thank you. Propose the next meeting: day, time, 'Is that OK for you?'"}, {c: "Yes, that's fine.", y: "Say you send an invitation. Say goodbye."}],
-        model: ["Nice to meet you, Sarah. I'm Frédéric. I'm a functional consultant. I work in supply chain and sales.", "I'm based in France. And you?", "Here is the agenda. First, the sales process. Then, the deliveries.", "Sorry, could you speak more slowly, please?", "Thank you. Are you free next Wednesday at ten? Is that OK for you?", "Perfect. I'll send an invitation. Goodbye."],
-        check: ["I said 'I'm a functional consultant' with 'a'.", "I said 'agenda' for the points and 'sales' with /seɪlz/.", "I asked 'Is that OK for you?'", "I played it one time without the model."]},
-      homework: {en: "This page, end of Day 12: press 'Copy my answers and email Stephen'. Then open the tab '12 days', choose one day you rated 'hard' and do it again this week. 2 minutes, then 20 minutes.", fr: "Cette page, fin du Jour 12 : appuyez sur « Copy my answers and email Stephen ». Puis ouvrez l'onglet « 12 days », choisissez un jour noté « hard » et refaites-le cette semaine. 2 minutes, puis 20 minutes."}}
+const DATA ={
+ "version": {
+  "number": "2.0",
+  "date": "4 Dec 2026",
+  "changes": [
+   {
+    "v": "2.0",
+    "date": "4 Dec 2026",
+    "text": "The cahier becomes a daily practice page: 12 days, about 20 minutes a day, real recordings, adaptation, progress saved on this device."
+   },
+   {
+    "v": "2.0",
+    "date": "4 Dec 2026",
+    "text": "Profile updated by Stephen: SAP supply-chain functional consultant, new consulting job. Level A2, simple material, a lot of French help."
+   },
+   {
+    "v": "2.0",
+    "date": "4 Dec 2026",
+    "text": "My mistakes drill built from the 7 recorded mistakes of the profile card."
+   },
+   {
+    "v": "1",
+    "date": "26 Nov and 1 Dec 2026",
+    "text": "Cahier 'Meetings and Calls' (Cours 2 and Cours 3). Still online, and used here for its real MP3 recordings."
+   }
+  ],
+  "toLink": [
+   "Direct MP3 links for the 5 echo phrases of the cahier (Cours 2). Today the page opens the cahier.",
+   "Direct MP3 links (normal and slow) for 'Écoute 2 · Un client appelle'. Today the page opens the cahier.",
+   "British Council recordings have no MP3 link and no time marks. The page opens each page in a new tab."
   ]
+ },
+ "profile": {
+  "name": "Frédéric",
+  "storageKey": "fb-frederic-daily-v2",
+  "teacher": "Stephen J. Blackman",
+  "teacherEmail": "stephen.b.lecercledeslangues@gmail.com",
+  "level": "A2 · simple",
+  "address": "vous",
+  "cahierUrl": "https://frederic-meetings-and-calls.netlify.app/",
+  "goal": {
+   "en": "Speak in meetings with customers on international SAP projects (supply chain and sales). New consulting job: meetings, client communication, functional vocabulary. Clear, neutral international English.",
+   "fr": "Votre objectif : parler en réunion avec des clients sur des projets SAP internationaux (supply chain et ventes). Nouveau poste de consultant : réunions, communication avec le client, vocabulaire fonctionnel. Un anglais international neutre et clair."
+  },
+  "method": {
+   "en": "Stephen's method: essential phrases, listening, shadowing, personalised learning, adaptation. In class: camera off to train your ear, camera on for pronunciation. 1 hour = 10 to 15 minutes free conversation, about 30 minutes lesson, about 15 minutes review.",
+   "fr": "La méthode de Stephen : phrases essentielles, écoute, shadowing, apprentissage personnalisé, adaptation. En cours : caméra éteinte pour entraîner votre oreille, caméra allumée pour la prononciation. 1 heure = 10 à 15 minutes de conversation libre, environ 30 minutes de leçon, environ 15 minutes de révision."
+  },
+  "weak": "Needs a lot of French support. Last stopped at the echo stage (Listening 2, speaking and role-play not done on 26 Nov)."
+ },
+ "adapt": {
+  "repeatHard": 3,
+  "repeatErrors": 6,
+  "maxRepeats": 2,
+  "extraQuestions": 2,
+  "maxExtraTags": 2,
+  "fixedStreak": 3,
+  "lines": [
+   "Repeat: if you rate 3 or more steps 'hard', or make 6 or more errors, you do the same day again (2 times maximum).",
+   "Extra drill: if you make one of your recorded mistakes, the next day adds 2 questions on it. A mistake is 'fixed' after 3 correct answers in a row.",
+   "Move up: if not, you go to the next day. The page decides with these simple rules, in your browser. No AI. Nothing is sent."
+  ],
+  "fr": "1. Répéter : si vous notez 3 étapes ou plus « hard », ou si vous faites 6 erreurs ou plus, vous refaites le même jour (2 fois maximum). 2. Exercice en plus : si vous faites une de vos erreurs notées, le jour suivant ajoute 2 questions sur cette erreur. Une erreur est « corrigée » après 3 bonnes réponses de suite. 3. Avancer : sinon, vous passez au jour suivant. La page décide avec ces règles simples, dans votre navigateur. Pas d'IA. Rien n'est envoyé."
+ },
+ "recordings": {
+  "cahierEcho": {
+   "title": "Your cahier · Cours 2 · Répéter (écho), puis shadowing",
+   "level": "cahier",
+   "source": "Stephen's cahier",
+   "url": "https://frederic-meetings-and-calls.netlify.app/",
+   "how": "Real MP3 recordings, natural voice, slow and normal. In the cahier: tab 'Cours 2', then the card 'Répéter (écho), puis shadowing'. Start with the slow MP3."
+  },
+  "cahierCall": {
+   "title": "Your cahier · Cours 2 · Écoute 2 · Un client appelle",
+   "level": "cahier",
+   "source": "Stephen's cahier",
+   "url": "https://frederic-meetings-and-calls.netlify.app/",
+   "how": "Real recording, two voices (James and Marc). Normal 0:35, slow 0:51. In the cahier: tab 'Cours 2', then the card 'Écoute 2 · Un client appelle'. The time marks below come from the cahier."
+  },
+  "bcDinner": {
+   "title": "Meeting people at a dinner",
+   "level": "A1",
+   "source": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a1/meeting-people-dinner",
+   "how": "Real human recording. No time marks: play the whole recording."
+  },
+  "bcBooking": {
+   "title": "Booking a table",
+   "level": "A1",
+   "source": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a1/booking-table",
+   "how": "Real human recording. No time marks: play the whole recording."
+  },
+  "bcClass": {
+   "title": "The first English class",
+   "level": "A1",
+   "source": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a1/first-english-class",
+   "how": "Real human recording, one speaker. No time marks: play the whole recording."
+  },
+  "bcVoicemail": {
+   "title": "A voicemail message",
+   "level": "A1",
+   "source": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a1/voicemail-message",
+   "how": "Real human recording. No time marks: play the whole recording."
+  },
+  "bcMessage": {
+   "title": "Leaving a message",
+   "level": "A2",
+   "source": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/leaving-message",
+   "how": "Real human recording. No time marks: play the whole recording."
+  },
+  "bcMeeting": {
+   "title": "Changing a meeting time",
+   "level": "A2",
+   "source": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/changing-meeting-time",
+   "how": "Real human recording. No time marks: play the whole recording."
+  },
+  "bcBriefing": {
+   "title": "A morning briefing",
+   "level": "A2",
+   "source": "British Council LearnEnglish",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/morning-briefing",
+   "how": "Real human recording, one speaker. No time marks: play the whole recording."
+  }
+ },
+ "mistakes": {
+  "sales": {
+   "label": "sales / sells",
+   "fr": "« sales » /seɪlz/ = les ventes (nom). « sells » /selz/ = il ou elle vend (verbe).",
+   "items": [
+    {
+     "q": "I work in supply chain and ___ .",
+     "opts": [
+      "sales",
+      "sells",
+      "sale"
+     ]
+    },
+    {
+     "q": "My customer ___ its products in Spain.",
+     "opts": [
+      "sells",
+      "sales",
+      "sell"
+     ]
+    },
+    {
+     "q": "Today we look at the ___ process.",
+     "opts": [
+      "sales",
+      "sells",
+      "selling of"
+     ]
+    },
+    {
+     "q": "The ___ team needs the delivery date.",
+     "opts": [
+      "sales",
+      "sells",
+      "sell"
+     ]
+    },
+    {
+     "q": "A competitor ___ the same product.",
+     "opts": [
+      "sells",
+      "sales",
+      "sale"
+     ]
+    }
+   ]
+  },
+  "articles": {
+   "label": "a meeting, a customer",
+   "fr": "Un nom singulier a besoin de « a » : a meeting, a customer, a consultant. Au pluriel, pas de « a » : meetings, customers.",
+   "items": [
+    {
+     "q": "I have ___ with the client team on Wednesday.",
+     "opts": [
+      "a meeting",
+      "meeting",
+      "a meetings"
+     ]
+    },
+    {
+     "q": "I'm ___ .",
+     "opts": [
+      "a functional consultant",
+      "functional consultant",
+      "the functional consultant of"
+     ]
+    },
+    {
+     "q": "___ called me about an order.",
+     "opts": [
+      "A customer",
+      "Customer",
+      "A customers"
+     ]
+    },
+    {
+     "q": "I need English for ___ with customers.",
+     "opts": [
+      "meetings",
+      "meeting",
+      "a meetings"
+     ]
+    },
+    {
+     "q": "Can we have ___ next week?",
+     "opts": [
+      "a meeting",
+      "meeting",
+      "the meetings"
+     ]
+    }
+   ]
+  },
+  "agenda": {
+   "label": "agenda / schedule",
+   "fr": "Faux ami. En anglais, « agenda » = l'ordre du jour d'une réunion (la liste des points). Votre agenda, votre planning = « my schedule ».",
+   "items": [
+    {
+     "q": "I'm busy on Tuesday. Let me check my ___ .",
+     "opts": [
+      "schedule",
+      "agenda",
+      "planning"
+     ]
+    },
+    {
+     "q": "Here is the ___ for the meeting: first the orders, then the deliveries.",
+     "opts": [
+      "agenda",
+      "schedule",
+      "planning"
+     ]
+    },
+    {
+     "q": "My ___ is full this week. Is next week OK for you?",
+     "opts": [
+      "schedule",
+      "agenda",
+      "program"
+     ]
+    },
+    {
+     "q": "I'll send the ___ before the meeting, with the three points.",
+     "opts": [
+      "agenda",
+      "schedule",
+      "diary"
+     ]
+    },
+    {
+     "q": "The project ___ shows the date of each step.",
+     "opts": [
+      "schedule",
+      "agenda",
+      "rendez-vous"
+     ]
+    }
+   ]
+  },
+  "born": {
+   "label": "born on…",
+   "fr": "« Je suis né » = I was born (jamais « I am born »). on + jour ou date (on Monday, on the 14th of July). in + mois, année, pays. at + heure.",
+   "items": [
+    {
+     "q": "Which is correct? (example date only)",
+     "opts": [
+      "I was born on the 14th of July.",
+      "I am born the 14th of July.",
+      "I born on 14th July."
+     ]
+    },
+    {
+     "q": "I was born ___ France.",
+     "opts": [
+      "in",
+      "on",
+      "at"
+     ]
+    },
+    {
+     "q": "We begin ___ March the 13th.",
+     "opts": [
+      "on",
+      "in",
+      "at"
+     ]
+    },
+    {
+     "q": "The meeting is ___ Wednesday ___ ten.",
+     "opts": [
+      "on … at",
+      "at … on",
+      "in … at"
+     ]
+    },
+    {
+     "q": "I ___ in France.",
+     "opts": [
+      "was born",
+      "am born",
+      "born"
+     ]
+    }
+   ]
+  },
+  "ok": {
+   "label": "Is that OK for you?",
+   "fr": "Pour demander si un horaire convient : « Is that OK for you? ». Pas « very well ». La voix monte à la fin.",
+   "items": [
+    {
+     "q": "Which question is correct?",
+     "opts": [
+      "Is that OK for you?",
+      "It's very well for you?",
+      "Is that good OK for you?"
+     ]
+    },
+    {
+     "q": "Wednesday at ten. ___",
+     "opts": [
+      "Is that OK for you?",
+      "Is it very well for you?",
+      "That is OK for you is?"
+     ]
+    },
+    {
+     "q": "Is Thursday ___ for you?",
+     "opts": [
+      "OK",
+      "very well",
+      "agree"
+     ]
+    },
+    {
+     "q": "Put the words in order.",
+     "opts": [
+      "Is that OK for you?",
+      "Is OK that for you?",
+      "That is OK for you is?"
+     ]
+    },
+    {
+     "q": "Eleven o'clock French time. Is that OK ___ you?",
+     "opts": [
+      "for",
+      "at",
+      "of"
+     ]
+    }
+   ]
+  },
+  "eldest": {
+   "label": "eldest / youngest",
+   "fr": "the eldest = l'aîné(e), dans la famille. the youngest = le ou la plus jeune. Pas « most old », pas « most young ».",
+   "items": [
+    {
+     "q": "In a family with three children, the first child is the ___ .",
+     "opts": [
+      "eldest",
+      "youngest",
+      "most old"
+     ]
+    },
+    {
+     "q": "In a family with three children, the last child is the ___ .",
+     "opts": [
+      "youngest",
+      "eldest",
+      "most young"
+     ]
+    },
+    {
+     "q": "Which is correct?",
+     "opts": [
+      "My eldest brother",
+      "My most old brother",
+      "My elder of brother"
+     ]
+    },
+    {
+     "q": "Marc is 25. He is the ___ consultant in the team.",
+     "opts": [
+      "youngest",
+      "eldest of",
+      "most young"
+     ]
+    },
+    {
+     "q": "'eldest' is the opposite of ___ .",
+     "opts": [
+      "youngest",
+      "smallest",
+      "latest"
+     ]
+    }
+   ]
+  },
+  "work": {
+   "label": "I work in supply chain and sales",
+   "fr": "I work in + domaine. « supply chain » sans article. « sales » avec un s, /seɪlz/.",
+   "items": [
+    {
+     "q": "Which is correct?",
+     "opts": [
+      "I work in supply chain and sales.",
+      "I work on supply chain and sells.",
+      "I work at supply chain and sale."
+     ]
+    },
+    {
+     "q": "I ___ in supply chain and sales.",
+     "opts": [
+      "work",
+      "working",
+      "am work"
+     ]
+    },
+    {
+     "q": "I'm a functional consultant. I work ___ supply chain and sales.",
+     "opts": [
+      "in",
+      "on",
+      "at"
+     ]
+    },
+    {
+     "q": "Put the words in order.",
+     "opts": [
+      "I work in supply chain and sales.",
+      "I work supply chain in and sales.",
+      "Work I in sales and supply chain."
+     ]
+    },
+    {
+     "q": "My colleague ___ in supply chain and sales.",
+     "opts": [
+      "works",
+      "work",
+      "working"
+     ]
+    }
+   ]
+  },
+  "punctuation": {
+   "label": "question mark, capitals, spelling",
+   "fr": "En anglais, pas d espace avant le point d interrogation : Can we change the time? Les jours et I prennent une majuscule : Monday, Friday. Meeting a deux e ; on dit to the meeting, pas in the meeting.",
+   "items": [
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "Can we change the time?",
+      "Can we change the time ?",
+      "Can we change the time."
+     ]
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "How about Monday at three?",
+      "How about monday at three?",
+      "How about Monday at three ?"
+     ]
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "So that's Friday at five.",
+      "S that's Friday at five.",
+      "So that's friday at five."
+     ]
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "Are you coming to the meeting?",
+      "Are you coming in the metting?",
+      "Are you coming in the meeting?"
+     ]
+    },
+    {
+     "q": "Which one is correct?",
+     "opts": [
+      "It starts at six.",
+      "It starts at 6.",
+      "it starts at six ."
+     ]
+    }
+   ]
+  }
+ },
+ "days": [
+  {
+   "id": 1,
+   "stage": "Echo",
+   "title": "Hello, I'm a functional consultant",
+   "focus": "First meeting with a client",
+   "why": {
+    "en": "On 26 Nov you stopped at the echo stage. So we start again there, with the 5 phrases that have real recordings in your cahier. We also fix your recorded mistake 'I work in supply chain and sales'.",
+    "fr": "Le 26 novembre, vous vous êtes arrêté à l'étape « écho ». Nous reprenons donc là, avec les 5 phrases qui ont de vrais enregistrements dans votre cahier. Nous corrigeons aussi votre erreur notée : « I work in supply chain and sales »."
+   },
+   "phrases": [
+    [
+     "Nice to meet you.",
+     "Enchanté."
+    ],
+    [
+     "I'm a functional consultant.",
+     "Je suis consultant fonctionnel."
+    ],
+    [
+     "I'm based in France.",
+     "Je suis basé en France."
+    ],
+    [
+     "I work in supply chain and sales.",
+     "Je travaille dans la supply chain et les ventes."
+    ],
+    [
+     "Sorry, can you repeat, please?",
+     "Pardon, pouvez-vous répéter ?"
+    ],
+    [
+     "Could you speak more slowly, please?",
+     "Pourriez-vous parler plus lentement ?"
+    ]
+   ],
+   "listening": {
+    "rec": "bcDinner",
+    "questions": [
+     {
+      "q": "Where are they?",
+      "opts": [
+       "At a dinner party",
+       "In a video meeting",
+       "At the airport"
+      ],
+      "fr": "Où sont-ils ?",
+      "ref": "whole recording"
+     },
+     {
+      "q": "Where did they meet before?",
+      "opts": [
+       "At Ben's wedding",
+       "At work",
+       "In a restaurant"
+      ],
+      "fr": "Où se sont-ils déjà rencontrés ?",
+      "ref": "line 5"
+     },
+     {
+      "q": "What is the woman's name?",
+      "opts": [
+       "Alyssa",
+       "Alison",
+       "Anna"
+      ],
+      "fr": "Comment s'appelle la femme ? Écoutez bien : Julian se trompe.",
+      "ref": "lines 9 to 12"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "cahierEcho",
+    "fr": "Ce sont les vrais enregistrements MP3 de votre cahier. Le but : être compris, pas imiter un accent.",
+    "lines": [
+     {
+      "ref": "Cahier MP3 1",
+      "text": "Nice to meet you.",
+      "tip": "« Nice to MEET you » : le mot fort est « meet »."
+     },
+     {
+      "ref": "Cahier MP3 2",
+      "text": "I'm a functional consultant.",
+      "tip": "« FUNC-tional con-SUL-tant » : accent sur func- et sul-."
+     },
+     {
+      "ref": "Cahier MP3 3",
+      "text": "I'm based in France.",
+      "tip": "« based » se dit comme « béïst »."
+     },
+     {
+      "ref": "Cahier MP3 4",
+      "text": "Sorry, can you repeat, please?",
+      "tip": "Montez la voix à la fin : c'est une question polie."
+     },
+     {
+      "ref": "Cahier MP3 5",
+      "text": "Could you speak more slowly, please?",
+      "tip": "« Could you » se dit presque « coudju »."
+     }
+    ]
+   },
+   "dictation": [
+    "I'm a functional consultant.",
+    "I'm based in France.",
+    "I work in supply chain and sales."
+   ],
+   "pairs": [
+    [
+     "customer",
+     "client",
+     "same meaning",
+     "client"
+    ],
+    [
+     "consultant",
+     "to consult",
+     "same family",
+     "consultant, consulter"
+    ],
+    [
+     "based in",
+     "located in",
+     "same meaning",
+     "basé à, situé à"
+    ],
+    [
+     "repeat",
+     "say again",
+     "same meaning",
+     "répéter"
+    ],
+    [
+     "slowly",
+     "slow",
+     "same family",
+     "lentement, lent"
+    ]
+   ],
+   "mistakes": [
+    "work",
+    "articles",
+    "sales"
+   ],
+   "speaking": {
+    "task": "Introduce yourself to a new client. 3 sentences. Say them aloud 2 times: one time reading, one time without reading.",
+    "fr": "Présentez-vous à un nouveau client. 3 phrases. Dites-les à voix haute 2 fois : une fois en lisant, une fois sans lire.",
+    "frame": [
+     "I'm a … consultant.",
+     "I work in …",
+     "I'm based in …"
+    ],
+    "model": [
+     "I'm a functional consultant.",
+     "I work in supply chain and sales.",
+     "I'm based in France."
+    ],
+    "check": [
+     "I said 'a' before 'functional consultant'.",
+     "I said 'sales' /seɪlz/, not 'sells'.",
+     "I said it one time without reading."
+    ]
+   },
+   "homework": {
+    "en": "Your cahier, tab 'Cours 2', card 'Répéter (écho), puis shadowing': say the 5 phrases 3 times each with the slow MP3. 5 minutes.",
+    "fr": "Votre cahier, onglet « Cours 2 », carte « Répéter (écho), puis shadowing » : dites les 5 phrases 3 fois chacune avec le MP3 lent. 5 minutes."
+   }
+  },
+  {
+   "id": 2,
+   "stage": "Echo",
+   "title": "A client calls",
+   "focus": "Fix a meeting on the phone: day and time",
+   "why": {
+    "en": "Listening 2 of your cahier ('Un client appelle') was not done on 26 Nov. It is a real recording with two voices, James and Marc. Today you finish it.",
+    "fr": "L'écoute 2 de votre cahier (« Un client appelle ») n'a pas été faite le 26 novembre. C'est un vrai enregistrement à deux voix, James et Marc. Aujourd'hui, vous la terminez."
+   },
+   "phrases": [
+    [
+     "Can we have a meeting next week?",
+     "Peut-on faire une réunion la semaine prochaine ?"
+    ],
+    [
+     "When are you free?",
+     "Quand êtes-vous disponible ?"
+    ],
+    [
+     "Sorry, I'm busy on Tuesday.",
+     "Désolé, je suis pris mardi."
+    ],
+    [
+     "Is Wednesday OK?",
+     "Mercredi, ça va ?"
+    ],
+    [
+     "UK time or French time?",
+     "Heure anglaise ou heure française ?"
+    ],
+    [
+     "I'll send an invitation.",
+     "J'envoie une invitation."
+    ]
+   ],
+   "listening": {
+    "rec": "cahierCall",
+    "task": {
+     "en": "1. Open your cahier. Play the slow MP3 (0:51). Do not read. 2. Answer question 1. 3. Play the normal MP3 (0:35). Answer questions 2 and 3.",
+     "fr": "1. Ouvrez votre cahier. Lancez le MP3 lent (0:51). Ne lisez pas. 2. Répondez à la question 1. 3. Lancez le MP3 normal (0:35). Répondez aux questions 2 et 3. Écoutez surtout les jours (Tuesday, Wednesday) et les heures (ten, eleven)."
+    },
+    "questions": [
+     {
+      "q": "What is the call about?",
+      "opts": [
+       "A meeting next week",
+       "A problem with an order",
+       "A holiday"
+      ],
+      "fr": "De quoi parle l'appel ?",
+      "ref": "0:06 to 0:09"
+     },
+     {
+      "q": "Which day do they choose?",
+      "opts": [
+       "Wednesday",
+       "Monday",
+       "Friday"
+      ],
+      "fr": "Quel jour choisissent-ils ?",
+      "ref": "0:14 to 0:21"
+     },
+     {
+      "q": "What time is the meeting in France?",
+      "opts": [
+       "11:00",
+       "10:00",
+       "12:00"
+      ],
+      "fr": "À quelle heure en France ? Dix heures au Royaume-Uni = onze heures en France.",
+      "ref": "0:26 to 0:30"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "cahierCall",
+    "fr": "Vous êtes Marc, le consultant. Répétez seulement ses phrases. Dans le cahier, touchez un repère de temps pour écouter le passage.",
+    "lines": [
+     {
+      "ref": "0:10 to 0:12 · Marc",
+      "text": "Yes, of course. When are you free?"
+     },
+     {
+      "ref": "0:14 to 0:18 · Marc",
+      "text": "Sorry, I'm busy on Tuesday. Is Wednesday OK?"
+     },
+     {
+      "ref": "0:21 to 0:25 · Marc",
+      "text": "Great. Ten o'clock UK time or French time?"
+     },
+     {
+      "ref": "0:30 to 0:32 · Marc",
+      "text": "Perfect. I'll send an invitation."
+     }
+    ]
+   },
+   "dictation": [
+    "Can we have a meeting next week?",
+    "Sorry, I'm busy on Tuesday.",
+    "I'll send an invitation."
+   ],
+   "pairs": [
+    [
+     "free",
+     "available",
+     "same meaning",
+     "libre, disponible"
+    ],
+    [
+     "busy",
+     "occupied",
+     "same meaning",
+     "pris, occupé"
+    ],
+    [
+     "invitation",
+     "to invite",
+     "same family",
+     "invitation, inviter"
+    ],
+    [
+     "meeting",
+     "to meet",
+     "same family",
+     "réunion, rencontrer"
+    ],
+    [
+     "call",
+     "to phone",
+     "same meaning",
+     "appeler, téléphoner"
+    ]
+   ],
+   "mistakes": [
+    "ok",
+    "articles",
+    "born"
+   ],
+   "speaking": {
+    "task": "A client calls you. Read the client line. Answer aloud. Do it 2 times: one time with the model open, one time with the model closed.",
+    "fr": "Un client vous appelle. Lisez la phrase du client. Répondez à voix haute. Faites-le 2 fois : une fois avec le modèle ouvert, une fois avec le modèle fermé.",
+    "turns": [
+     {
+      "c": "Can we have a meeting next week?",
+      "y": "Say yes. Ask when."
+     },
+     {
+      "c": "Tuesday at ten?",
+      "y": "You are busy on Tuesday. Propose Wednesday."
+     },
+     {
+      "c": "Yes, Wednesday at ten is fine.",
+      "y": "Check: UK time or French time?"
+     },
+     {
+      "c": "UK time, please. So eleven o'clock in France.",
+      "y": "Say you send an invitation."
+     }
+    ],
+    "model": [
+     "Yes, of course. When are you free?",
+     "Sorry, I'm busy on Tuesday. Is Wednesday OK?",
+     "Great. Ten o'clock UK time or French time?",
+     "Perfect. I'll send an invitation."
+    ],
+    "check": [
+     "I said 'busy on Tuesday' (on + day).",
+     "I asked 'UK time or French time?'",
+     "I said 'I'll send an invitation' without reading."
+    ]
+   },
+   "homework": {
+    "en": "Your cahier, tab 'Cours 2', card 'Écoute 2 · Un client appelle': play the slow MP3 2 times and read Marc's lines aloud with him. 5 minutes.",
+    "fr": "Votre cahier, onglet « Cours 2 », carte « Écoute 2 · Un client appelle » : lancez le MP3 lent 2 fois et lisez les phrases de Marc à voix haute avec lui. 5 minutes."
+   }
+  },
+  {
+   "id": 3,
+   "stage": "Echo",
+   "title": "Is that OK for you?",
+   "focus": "Propose a time and change a time",
+   "why": {
+    "en": "Recorded mistake: 'Is that OK for you?'. In this recording a real speaker says 'Is eight OK for you?' at line 24. First you hear it, then you say it.",
+    "fr": "Erreur notée : « Is that OK for you? ». Dans cet enregistrement, une vraie personne dit « Is eight OK for you? » à la ligne 24. D'abord vous l'entendez, ensuite vous le dites."
+   },
+   "phrases": [
+    [
+     "Are you available for a meeting this week?",
+     "Êtes-vous disponible pour une réunion cette semaine ?"
+    ],
+    [
+     "Are you free at 10?",
+     "Vous êtes libre à 10 h ?"
+    ],
+    [
+     "Is that OK for you?",
+     "Ça vous convient ?"
+    ],
+    [
+     "Can we change the time?",
+     "Peut-on changer l'heure ?"
+    ],
+    [
+     "A little bit later, please.",
+     "Un peu plus tard, s'il vous plaît."
+    ],
+    [
+     "Perfect, thanks.",
+     "Parfait, merci."
+    ]
+   ],
+   "listening": {
+    "rec": "bcBooking",
+    "questions": [
+     {
+      "q": "What does Jamie want?",
+      "opts": [
+       "To book a table",
+       "To order a pizza",
+       "To cancel a meeting"
+      ],
+      "fr": "Que veut Jamie ? (book a table = réserver une table)",
+      "ref": "line 2"
+     },
+     {
+      "q": "First call: what time is the table?",
+      "opts": [
+       "Half past seven",
+       "Eight o'clock",
+       "Nine o'clock"
+      ],
+      "fr": "Premier appel : à quelle heure est la table ? (half past seven = sept heures et demie)",
+      "ref": "line 13"
+     },
+     {
+      "q": "Second call: what is the new time?",
+      "opts": [
+       "Eight o'clock",
+       "Six o'clock",
+       "Half past seven"
+      ],
+      "fr": "Deuxième appel : quelle est la nouvelle heure ? Attention : « six » est le nombre de personnes.",
+      "ref": "lines 24 and 25"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcBooking",
+    "fr": "Ce n'est pas le monde du travail, mais ce sont exactement vos phrases pour fixer une heure. Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription.",
+    "lines": [
+     {
+      "ref": "Line 5 · Staff",
+      "text": "And what time would you like?"
+     },
+     {
+      "ref": "Line 23 · Jamie",
+      "text": "Is it possible to change the time as well?"
+     },
+     {
+      "ref": "Line 24 · Staff",
+      "text": "Is eight OK for you?"
+     },
+     {
+      "ref": "Line 25 · Jamie",
+      "text": "Perfect, thanks!"
+     }
+    ]
+   },
+   "dictation": [
+    "Are you free at ten?",
+    "Is that OK for you?",
+    "Can we change the time?"
+   ],
+   "pairs": [
+    [
+     "OK",
+     "fine",
+     "same meaning",
+     "d'accord, très bien"
+    ],
+    [
+     "change",
+     "move",
+     "same meaning",
+     "changer, déplacer (une heure)"
+    ],
+    [
+     "book",
+     "reserve",
+     "same meaning",
+     "réserver"
+    ],
+    [
+     "possible",
+     "possibility",
+     "same family",
+     "possible, possibilité"
+    ],
+    [
+     "late",
+     "later",
+     "same family",
+     "tard, plus tard"
+    ]
+   ],
+   "mistakes": [
+    "ok",
+    "agenda",
+    "articles",
+    "punctuation"
+   ],
+   "speaking": {
+    "task": "Propose a meeting time to a client. 3 sentences. Say them aloud 2 times.",
+    "fr": "Proposez un horaire de réunion à un client. 3 phrases. Dites-les à voix haute 2 fois.",
+    "frame": [
+     "Are you available for a meeting this week?",
+     "Are you free on … at …?",
+     "Is that OK for you?"
+    ],
+    "model": [
+     "Are you available for a meeting this week?",
+     "Are you free on Thursday at 10?",
+     "Is that OK for you?"
+    ],
+    "check": [
+     "I said 'a meeting' with 'a'.",
+     "I said 'Is that OK for you?' (not 'very well').",
+     "My voice went up at the end of the question."
+    ]
+   },
+   "homework": {
+    "en": "This page, Day 3, Step 1: say the 6 phrases without reading. Then your cahier, tab 'Cours 3', card 'Jeu de rôle : proposer un horaire': read 'Useful language' aloud 2 times. 5 minutes.",
+    "fr": "Cette page, Jour 3, étape 1 : dites les 6 phrases sans lire. Puis votre cahier, onglet « Cours 3 », carte « Jeu de rôle : proposer un horaire » : lisez « Useful language » à voix haute 2 fois. 5 minutes."
+   }
+  },
+  {
+   "id": 4,
+   "stage": "Echo",
+   "title": "Days, dates and times",
+   "focus": "on Monday, at ten, on March the 13th",
+   "why": {
+    "en": "Two recorded mistakes are about dates and time: 'born on…' and 'agenda vs schedule'. A consultant gives dates in every meeting. This recording is one slow speaker with many days, dates and times.",
+    "fr": "Deux erreurs notées concernent les dates et le temps : « born on… » et « agenda / schedule ». Un consultant donne des dates dans chaque réunion. Cet enregistrement : une seule personne, lente, avec beaucoup de jours, de dates et d'heures."
+   },
+   "phrases": [
+    [
+     "The meeting is on Monday.",
+     "La réunion est lundi."
+    ],
+    [
+     "We start at ten o'clock.",
+     "Nous commençons à dix heures."
+    ],
+    [
+     "The meeting lasts one hour.",
+     "La réunion dure une heure."
+    ],
+    [
+     "We begin on March the 13th.",
+     "Nous commençons le 13 mars."
+    ],
+    [
+     "Let me check my schedule.",
+     "Je regarde mon agenda (mon planning)."
+    ],
+    [
+     "I was born on …",
+     "Je suis né le … (dites votre date)",
+     "I was born on"
+    ]
+   ],
+   "listening": {
+    "rec": "bcClass",
+    "questions": [
+     {
+      "q": "Which days is the class?",
+      "opts": [
+       "Monday and Wednesday",
+       "Tuesday and Thursday",
+       "Friday only"
+      ],
+      "fr": "Quels jours a lieu le cours ?",
+      "ref": "paragraph 3"
+     },
+     {
+      "q": "What time does the class begin?",
+      "opts": [
+       "4.30 p.m.",
+       "6 p.m.",
+       "9 a.m."
+      ],
+      "fr": "À quelle heure commence le cours ?",
+      "ref": "paragraph 3"
+     },
+     {
+      "q": "When does the course begin?",
+      "opts": [
+       "On March the 13th",
+       "On May the 20th",
+       "On Friday at 6 p.m."
+      ],
+      "fr": "Quand commence la formation ?",
+      "ref": "paragraph 5"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcClass",
+    "fr": "Une seule personne parle. Numéro de paragraphe = chaque bloc de la transcription, compté depuis le début. Écoutez « on » devant les jours et les dates.",
+    "lines": [
+     {
+      "ref": "Paragraph 3",
+      "text": "Please arrive on time, OK?"
+     },
+     {
+      "ref": "Paragraph 5",
+      "text": "We begin next week, on March the 13th."
+     },
+     {
+      "ref": "Paragraph 7",
+      "text": "See you next Monday!"
+     }
+    ]
+   },
+   "dictation": [
+    "We begin on March the thirteenth.",
+    "Let me check my schedule.",
+    "The meeting is on Wednesday at eleven."
+   ],
+   "pairs": [
+    [
+     "begin",
+     "start",
+     "same meaning",
+     "commencer"
+    ],
+    [
+     "end",
+     "finish",
+     "same meaning",
+     "finir, terminer"
+    ],
+    [
+     "schedule",
+     "timetable",
+     "same meaning",
+     "planning, emploi du temps"
+    ],
+    [
+     "arrive",
+     "arrival",
+     "same family",
+     "arriver, arrivée"
+    ],
+    [
+     "week",
+     "weekly",
+     "same family",
+     "semaine, hebdomadaire"
+    ]
+   ],
+   "mistakes": [
+    "born",
+    "agenda",
+    "eldest",
+    "punctuation"
+   ],
+   "speaking": {
+    "task": "Say 3 true sentences about you, with dates. Say them aloud 2 times.",
+    "fr": "Dites 3 phrases vraies sur vous, avec des dates. Dites-les à voix haute 2 fois. Le modèle est seulement un exemple : utilisez vos vraies dates.",
+    "frame": [
+     "I was born on … (day and month).",
+     "My next meeting is on … at …",
+     "This week, my schedule is …"
+    ],
+    "model": [
+     "I was born on the 14th of July. (example only)",
+     "My next meeting is on Monday at ten.",
+     "This week, my schedule is full."
+    ],
+    "check": [
+     "I said 'I was born', not 'I am born'.",
+     "I said 'on' + day and 'at' + hour.",
+     "I said 'schedule' for my planning, not 'agenda'."
+    ]
+   },
+   "homework": {
+    "en": "This page, Day 4, Step 7: tomorrow morning, say your 3 sentences again without reading. 3 minutes.",
+    "fr": "Cette page, Jour 4, étape 7 : demain matin, redites vos 3 phrases sans lire. 3 minutes."
+   }
+  },
+  {
+   "id": 5,
+   "stage": "Speaking",
+   "title": "A voicemail for a client",
+   "focus": "Ask for information and a call back",
+   "why": {
+    "en": "In your new consulting job, the client does not always answer the phone. Today you move from echo to your first real speaking task: a voicemail of 4 sentences. The recording is A1 and slow, so you can copy it.",
+    "fr": "Dans votre nouveau poste de consultant, le client ne répond pas toujours au téléphone. Aujourd'hui, vous passez de l'écho à votre première vraie tâche orale : un message vocal de 4 phrases. L'enregistrement est de niveau A1 et lent : vous pouvez le copier."
+   },
+   "phrases": [
+    [
+     "Hello, this is Frédéric, your SAP consultant.",
+     "Bonjour, c'est Frédéric, votre consultant SAP."
+    ],
+    [
+     "I'm calling about the meeting.",
+     "J'appelle au sujet de la réunion."
+    ],
+    [
+     "I need some information on the orders.",
+     "J'ai besoin d'informations sur les commandes. (« information » : jamais de s)"
+    ],
+    [
+     "Could you please call me back?",
+     "Pourriez-vous me rappeler ?"
+    ],
+    [
+     "My phone number is …",
+     "Mon numéro de téléphone est le …",
+     "My phone number is"
+    ],
+    [
+     "I look forward to hearing from you.",
+     "Dans l'attente de votre réponse. (formule de fin, à apprendre en bloc)"
+    ]
+   ],
+   "listening": {
+    "rec": "bcVoicemail",
+    "questions": [
+     {
+      "q": "Who leaves the message?",
+      "opts": [
+       "Marina Silva",
+       "John",
+       "Alex"
+      ],
+      "fr": "Qui laisse le message ?",
+      "ref": "paragraph 2"
+     },
+     {
+      "q": "What does she need?",
+      "opts": [
+       "Information on the new products",
+       "A meeting next week",
+       "A new phone number"
+      ],
+      "fr": "De quoi a-t-elle besoin ?",
+      "ref": "paragraph 3"
+     },
+     {
+      "q": "What must John send by email?",
+      "opts": [
+       "A brochure and the prices",
+       "An invitation",
+       "An invoice"
+      ],
+      "fr": "Que doit envoyer John par e-mail ?",
+      "ref": "paragraph 4"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcVoicemail",
+    "fr": "Numéro de paragraphe = chaque bloc de la transcription, compté depuis le début. Paragraphe 1 = John, puis Marina.",
+    "lines": [
+     {
+      "ref": "Paragraph 1 · John",
+      "text": "Thanks for calling."
+     },
+     {
+      "ref": "Paragraph 3 · Marina",
+      "text": "I need some information on your new products."
+     },
+     {
+      "ref": "Paragraph 3 · Marina",
+      "text": "Could you please call me when you are back in the office?"
+     },
+     {
+      "ref": "Paragraph 5 · Marina",
+      "text": "I look forward to hearing from you."
+     }
+    ]
+   },
+   "dictation": [
+    "This is Frédéric, your SAP consultant.",
+    "I need some information on the orders.",
+    "Could you please call me back?"
+   ],
+   "pairs": [
+    [
+     "information",
+     "to inform",
+     "same family",
+     "information, informer"
+    ],
+    [
+     "product",
+     "production",
+     "same family",
+     "produit, production"
+    ],
+    [
+     "call back",
+     "phone again",
+     "same meaning",
+     "rappeler"
+    ],
+    [
+     "help",
+     "assist",
+     "same meaning",
+     "aider"
+    ],
+    [
+     "colleague",
+     "co-worker",
+     "same meaning",
+     "collègue"
+    ]
+   ],
+   "mistakes": [
+    "articles",
+    "sales",
+    "work"
+   ],
+   "speaking": {
+    "task": "Leave a voicemail for a client. 4 sentences. Say it aloud 2 times. Speak slowly and clearly.",
+    "fr": "Laissez un message vocal à un client. 4 phrases. Dites-le à voix haute 2 fois. Parlez lentement et clairement.",
+    "frame": [
+     "Hello, this is …, your SAP consultant.",
+     "I'm calling about …",
+     "I need some information on …",
+     "Could you please call me back? Thank you."
+    ],
+    "model": [
+     "Hello, this is Frédéric, your SAP consultant.",
+     "I'm calling about the meeting on Wednesday.",
+     "I need some information on the customer orders.",
+     "Could you please call me back? Thank you."
+    ],
+    "check": [
+     "I said 'information' with no 's'.",
+     "I said 'Could you please call me back?'",
+     "I spoke for 15 seconds without stopping."
+    ]
+   },
+   "homework": {
+    "en": "This page, Day 5, Step 7: say your voicemail 2 times, one time slowly and one time at normal speed. 4 minutes.",
+    "fr": "Cette page, Jour 5, étape 7 : dites votre message vocal 2 fois, une fois lentement et une fois à vitesse normale. 4 minutes."
+   }
+  },
+  {
+   "id": 6,
+   "stage": "Speaking",
+   "title": "The sales department",
+   "focus": "Leave a message with a colleague",
+   "why": {
+    "en": "Recorded mistake: sales vs sells. Line 1 of this recording says 'the sales department', so you hear the right sound from a real speaker. It is your first A2 recording: the same phone situation as Day 5, a little faster.",
+    "fr": "Erreur notée : sales / sells. La ligne 1 de cet enregistrement dit « the sales department » : vous entendez le bon son, dit par une vraie personne. C'est votre premier enregistrement A2 : la même situation au téléphone que le Jour 5, un peu plus rapide."
+   },
+   "phrases": [
+    [
+     "Hello, this is Frédéric speaking.",
+     "Bonjour, Frédéric à l'appareil."
+    ],
+    [
+     "Is Sarah there, please?",
+     "Est-ce que Sarah est là, s'il vous plaît ?"
+    ],
+    [
+     "Could you take a message, please?",
+     "Pourriez-vous prendre un message ?"
+    ],
+    [
+     "It's about the SAP project.",
+     "C'est au sujet du projet SAP."
+    ],
+    [
+     "I need the new sales figures.",
+     "J'ai besoin des nouveaux chiffres de vente."
+    ],
+    [
+     "Please ask her to call me back.",
+     "Demandez-lui de me rappeler, s'il vous plaît."
+    ]
+   ],
+   "listening": {
+    "rec": "bcMessage",
+    "questions": [
+     {
+      "q": "Which department answers the phone?",
+      "opts": [
+       "The sales department",
+       "The IT department",
+       "The bank"
+      ],
+      "fr": "Quel service répond au téléphone ? (department = service)",
+      "ref": "line 1"
+     },
+     {
+      "q": "Where is Maria?",
+      "opts": [
+       "On her lunch break",
+       "In a meeting",
+       "On holiday"
+      ],
+      "fr": "Où est Maria ?",
+      "ref": "line 3"
+     },
+     {
+      "q": "What does Peter need?",
+      "opts": [
+       "The new project figures",
+       "A new phone",
+       "An invitation"
+      ],
+      "fr": "De quoi Peter a-t-il besoin ? (figures = chiffres)",
+      "ref": "line 10"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcMessage",
+    "fr": "Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription. Ligne 1 : écoutez « sales » /seɪlz/, avec le son de « day ».",
+    "lines": [
+     {
+      "ref": "Line 1 · Jane",
+      "text": "Hello, this is the sales department."
+     },
+     {
+      "ref": "Line 4 · Peter",
+      "text": "Could you take a message, please?"
+     },
+     {
+      "ref": "Line 10 · Peter",
+      "text": "I need the new project figures."
+     },
+     {
+      "ref": "Line 19 · Jane",
+      "text": "I'll tell her you called."
+     }
+    ]
+   },
+   "dictation": [
+    "Hello, this is the sales department.",
+    "My customer sells its products in Spain.",
+    "I need the new sales figures."
+   ],
+   "pairs": [
+    [
+     "sales",
+     "to sell",
+     "same family",
+     "les ventes, vendre"
+    ],
+    [
+     "figures",
+     "numbers",
+     "same meaning",
+     "chiffres"
+    ],
+    [
+     "at the moment",
+     "now",
+     "same meaning",
+     "en ce moment, maintenant"
+    ],
+    [
+     "speak",
+     "talk",
+     "same meaning",
+     "parler"
+    ],
+    [
+     "department",
+     "team",
+     "same meaning",
+     "service, équipe (attention : « service » en français = department)"
+    ]
+   ],
+   "mistakes": [
+    "sales",
+    "work",
+    "ok"
+   ],
+   "speaking": {
+    "task": "You call the client. Sarah is not in the office. Leave a message with her colleague. 5 sentences. Say them aloud 2 times.",
+    "fr": "Vous appelez le client. Sarah n'est pas au bureau. Laissez un message à son collègue. 5 phrases. Dites-les à voix haute 2 fois.",
+    "frame": [
+     "Hello, this is … speaking. Is … there, please?",
+     "Could you take a message, please?",
+     "It's about …",
+     "I need …",
+     "Please ask her to call me back."
+    ],
+    "model": [
+     "Hello, this is Frédéric speaking. Is Sarah there, please?",
+     "Could you take a message, please?",
+     "It's about the SAP project.",
+     "I need the new sales figures.",
+     "Please ask her to call me back. Thank you."
+    ],
+    "check": [
+     "I said 'sales figures' with /seɪlz/.",
+     "I said 'Could you take a message, please?'",
+     "I said the 5 sentences without reading."
+    ]
+   },
+   "homework": {
+    "en": "Your cahier, tab 'Cours 3', card 'Prononciation · sales / sells / based': listen and repeat each word 5 times. 3 minutes.",
+    "fr": "Votre cahier, onglet « Cours 3 », carte « Prononciation · sales / sells / based » : écoutez et répétez chaque mot 5 fois. 3 minutes."
+   }
+  },
+  {
+   "id": 7,
+   "stage": "Speaking",
+   "title": "Move a meeting",
+   "focus": "Ask politely to change a meeting time",
+   "why": {
+    "en": "In Cours 3 you proposed a time ('Are you free at 10?'). The next step in a real project is to change a meeting time politely. Two colleagues do it in this recording. Today: the first half only, lines 1 to 7.",
+    "fr": "Au cours 3, vous avez proposé un horaire (« Are you free at 10? »). L'étape suivante dans un vrai projet : changer poliment l'heure d'une réunion. Deux collègues le font dans cet enregistrement. Aujourd'hui : la première moitié seulement, lignes 1 à 7."
+   },
+   "phrases": [
+    [
+     "Do you have a minute?",
+     "Vous avez une minute ?"
+    ],
+    [
+     "I have a problem with the time.",
+     "J'ai un problème avec l'horaire."
+    ],
+    [
+     "Would it be possible to move the meeting?",
+     "Serait-il possible de déplacer la réunion ?"
+    ],
+    [
+     "Could we make it 9 o'clock?",
+     "Pourrait-on la mettre à 9 heures ?"
+    ],
+    [
+     "Is that OK for you?",
+     "Ça vous convient ?"
+    ],
+    [
+     "That works for me.",
+     "Ça me convient."
+    ]
+   ],
+   "listening": {
+    "rec": "bcMeeting",
+    "task": {
+     "en": "1. Open the recording. Play the whole recording 1 time. Do not read. 2. Answer question 1. 3. Play it again. Listen to the first half (lines 1 to 7). Answer questions 2 and 3.",
+     "fr": "1. Ouvrez l'enregistrement. Écoutez-le en entier 1 fois, sans lire. 2. Répondez à la question 1. 3. Réécoutez. Concentrez-vous sur la première moitié (lignes 1 à 7). Répondez aux questions 2 et 3."
+    },
+    "questions": [
+     {
+      "q": "Which day is the meeting?",
+      "opts": [
+       "Next Tuesday",
+       "Next Friday",
+       "Tomorrow"
+      ],
+      "fr": "Quel jour est la réunion ?",
+      "ref": "line 1"
+     },
+     {
+      "q": "What is Lucy's problem?",
+      "opts": [
+       "The time",
+       "The room",
+       "The report"
+      ],
+      "fr": "Quel est le problème de Lucy ?",
+      "ref": "line 3"
+     },
+     {
+      "q": "What is the new time?",
+      "opts": [
+       "9 o'clock",
+       "11 o'clock",
+       "1 p.m."
+      ],
+      "fr": "Quelle est la nouvelle heure ? Attention : 11 h est l'ancienne heure.",
+      "ref": "lines 5 and 6"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcMeeting",
+    "fr": "Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription. La ligne 1 est longue : faites-la en deux morceaux.",
+    "lines": [
+     {
+      "ref": "Line 1 · Lucy",
+      "text": "Do you have a minute to talk about the meeting next Tuesday?"
+     },
+     {
+      "ref": "Line 3 · Lucy",
+      "text": "Would it be possible to move it?"
+     },
+     {
+      "ref": "Line 5 · Lucy",
+      "text": "Could we make it 9 o'clock?"
+     },
+     {
+      "ref": "Line 6 · Anna",
+      "text": "No problem."
+     }
+    ]
+   },
+   "dictation": [
+    "Would it be possible to move the meeting?",
+    "Could we make it nine o'clock?",
+    "I have a meeting with a customer at twelve."
+   ],
+   "pairs": [
+    [
+     "move",
+     "change the time",
+     "same meaning",
+     "déplacer (une réunion)"
+    ],
+    [
+     "postpone",
+     "make it later",
+     "same meaning",
+     "reporter"
+    ],
+    [
+     "bring forward",
+     "make it earlier",
+     "same meaning",
+     "avancer"
+    ],
+    [
+     "suit",
+     "be OK for",
+     "same meaning",
+     "convenir à"
+    ],
+    [
+     "problem",
+     "issue",
+     "same meaning",
+     "problème"
+    ]
+   ],
+   "mistakes": [
+    "ok",
+    "agenda",
+    "articles"
+   ],
+   "speaking": {
+    "task": "Ask a client to move a meeting. 5 sentences. Say them aloud 2 times.",
+    "fr": "Demandez à un client de déplacer une réunion. 5 phrases. Dites-les à voix haute 2 fois.",
+    "frame": [
+     "Do you have a minute?",
+     "I have a problem with the time on …",
+     "Would it be possible to move the meeting?",
+     "Could we make it …?",
+     "Is that OK for you?"
+    ],
+    "model": [
+     "Do you have a minute?",
+     "I have a problem with the time on Tuesday.",
+     "Would it be possible to move the meeting?",
+     "Could we make it 9 o'clock?",
+     "Is that OK for you?"
+    ],
+    "check": [
+     "I said 'Would it be possible to move the meeting?'",
+     "I said 'on Tuesday' (on + day).",
+     "I finished with 'Is that OK for you?'"
+    ]
+   },
+   "homework": {
+    "en": "This page, Day 7, Step 3: open the recording again and shadow lines 3 and 5, 5 times each. 5 minutes.",
+    "fr": "Cette page, Jour 7, étape 3 : rouvrez l'enregistrement et faites le shadowing des lignes 3 et 5, 5 fois chacune. 5 minutes."
+   }
+  },
+  {
+   "id": 8,
+   "stage": "Speaking",
+   "title": "The agenda",
+   "focus": "Present the points of a meeting and confirm",
+   "why": {
+    "en": "Recorded mistake: agenda vs schedule (false friend). At line 8 of this recording, 'agenda' has its real English meaning: the list of points for a meeting. It is the second half of the Day 7 recording, so you already know the voices.",
+    "fr": "Erreur notée : agenda / schedule (faux ami). À la ligne 8 de cet enregistrement, « agenda » a son vrai sens anglais : la liste des points d'une réunion. C'est la deuxième moitié de l'enregistrement du Jour 7 : vous connaissez déjà les voix."
+   },
+   "phrases": [
+    [
+     "Here is the agenda for the meeting.",
+     "Voici l'ordre du jour de la réunion."
+    ],
+    [
+     "Did you get the agenda?",
+     "Avez-vous reçu l'ordre du jour ?"
+    ],
+    [
+     "First, the sales process. Then, the deliveries.",
+     "D'abord, le processus de vente. Ensuite, les livraisons."
+    ],
+    [
+     "My presentation is ready.",
+     "Ma présentation est prête."
+    ],
+    [
+     "I'll send an email to confirm.",
+     "J'envoie un e-mail pour confirmer."
+    ],
+    [
+     "I'll send an updated invitation.",
+     "J'envoie une invitation mise à jour."
+    ]
+   ],
+   "listening": {
+    "rec": "bcMeeting",
+    "task": {
+     "en": "1. Open the recording. Play the whole recording 1 time. Do not read. 2. Listen to the second half (lines 8 to 16). Answer question 1. 3. Play it again. Answer questions 2 and 3.",
+     "fr": "1. Ouvrez l'enregistrement. Écoutez-le en entier 1 fois, sans lire. 2. Concentrez-vous sur la deuxième moitié (lignes 8 à 16). Répondez à la question 1. 3. Réécoutez. Répondez aux questions 2 et 3."
+    },
+    "questions": [
+     {
+      "q": "What did Anna send out?",
+      "opts": [
+       "The agenda",
+       "The invoice",
+       "The report"
+      ],
+      "fr": "Qu'est-ce qu'Anna a envoyé ?",
+      "ref": "line 8"
+     },
+     {
+      "q": "Is Lucy's report ready?",
+      "opts": [
+       "Yes, it is ready",
+       "No, she needs help",
+       "She has no report"
+      ],
+      "fr": "Le rapport de Lucy est-il prêt ?",
+      "ref": "line 9"
+     },
+     {
+      "q": "Who tells everyone about the new time?",
+      "opts": [
+       "Anna, by email",
+       "Lucy, by phone",
+       "Sven"
+      ],
+      "fr": "Qui prévient tout le monde du nouvel horaire ?",
+      "ref": "line 12"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcMeeting",
+    "fr": "Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription. Ligne 8 : « agenda » se dit « a-DJEN-da ».",
+    "lines": [
+     {
+      "ref": "Line 8 · Anna",
+      "text": "Did you get the agenda I sent out?"
+     },
+     {
+      "ref": "Line 9 · Lucy",
+      "text": "My report is ready."
+     },
+     {
+      "ref": "Line 14 · Anna",
+      "text": "I'm happy that works for you."
+     }
+    ]
+   },
+   "dictation": [
+    "Here is the agenda for the meeting.",
+    "My schedule is full this week.",
+    "I'll send an email to confirm."
+   ],
+   "pairs": [
+    [
+     "agenda",
+     "list of points",
+     "same meaning",
+     "ordre du jour"
+    ],
+    [
+     "confirm",
+     "confirmation",
+     "same family",
+     "confirmer, confirmation"
+    ],
+    [
+     "report",
+     "to report",
+     "same family",
+     "rapport, rapporter"
+    ],
+    [
+     "prepare",
+     "preparation",
+     "same family",
+     "préparer, préparation"
+    ],
+    [
+     "cancel",
+     "cancellation",
+     "same family",
+     "annuler, annulation"
+    ]
+   ],
+   "mistakes": [
+    "agenda",
+    "born",
+    "eldest"
+   ],
+   "speaking": {
+    "task": "Present the agenda of a meeting. 3 sentences and 1 question. Say them aloud 2 times.",
+    "fr": "Présentez l'ordre du jour d'une réunion. 3 phrases et 1 question. Dites-les à voix haute 2 fois.",
+    "frame": [
+     "Here is the agenda for today.",
+     "First, …",
+     "Then, …",
+     "Is that OK for you?"
+    ],
+    "model": [
+     "Here is the agenda for today.",
+     "First, the sales process.",
+     "Then, the deliveries.",
+     "Is that OK for you?"
+    ],
+    "check": [
+     "I said 'agenda' for the points of the meeting.",
+     "I said 'First' and 'Then'.",
+     "I finished with 'Is that OK for you?'"
+    ]
+   },
+   "homework": {
+    "en": "This page, Day 8, Step 7, writing box: write the agenda of your next real meeting in English, 3 points. Show it to Stephen. 5 minutes.",
+    "fr": "Cette page, Jour 8, étape 7, zone d'écriture : écrivez en anglais l'ordre du jour de votre prochaine vraie réunion, 3 points. Montrez-le à Stephen. 5 minutes."
+   }
+  },
+  {
+   "id": 9,
+   "stage": "Speaking",
+   "title": "First the order, then the delivery",
+   "focus": "Explain a supply-chain process to a client",
+   "why": {
+    "en": "Your job is to explain processes to the client. In your cahier, Marc says: 'First, the customer order. Then, the delivery.' Today you build this into 4 sentences with your supply-chain words. You also shadow the whole client call of Day 2.",
+    "fr": "Votre métier : expliquer des processus au client. Dans votre cahier, Marc dit : « First, the customer order. Then, the delivery. » Aujourd'hui, vous en faites 4 phrases avec vos mots de la supply chain. Vous faites aussi le shadowing de tout l'appel client du Jour 2."
+   },
+   "phrases": [
+    [
+     "Today we look at the sales process.",
+     "Aujourd'hui, nous regardons le processus de vente."
+    ],
+    [
+     "First, the customer order.",
+     "D'abord, la commande client."
+    ],
+    [
+     "Then, the delivery.",
+     "Ensuite, la livraison."
+    ],
+    [
+     "After that, the invoice.",
+     "Après cela, la facture."
+    ],
+    [
+     "Can you see my screen?",
+     "Vous voyez mon écran ?"
+    ],
+    [
+     "Is that clear?",
+     "C'est clair ?"
+    ]
+   ],
+   "listening": {
+    "rec": "bcVoicemail",
+    "task": {
+     "en": "You know this recording from Day 5. Today, listen like a consultant: take notes. 1. Play the whole recording 1 time. Do not read. 2. Answer the 3 questions. 3. Play it again to check.",
+     "fr": "Vous connaissez cet enregistrement (Jour 5). Aujourd'hui, écoutez comme un consultant : prenez des notes. 1. Écoutez en entier 1 fois, sans lire. 2. Répondez aux 3 questions. 3. Réécoutez pour vérifier."
+    },
+    "questions": [
+     {
+      "q": "Which company does Marina call from?",
+      "opts": [
+       "Old Time Toys",
+       "Gino's",
+       "The sales department"
+      ],
+      "fr": "De quelle entreprise Marina appelle-t-elle ?",
+      "ref": "paragraph 2"
+     },
+     {
+      "q": "Who gave Marina the phone number?",
+      "opts": [
+       "John's colleague, Alex",
+       "Her manager",
+       "A customer"
+      ],
+      "fr": "Qui a donné le numéro de téléphone à Marina ?",
+      "ref": "paragraph 2"
+     },
+     {
+      "q": "When must John call?",
+      "opts": [
+       "When he is back in the office",
+       "Tomorrow at ten",
+       "Next week"
+      ],
+      "fr": "Quand John doit-il appeler ?",
+      "ref": "paragraph 3"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "cahierCall",
+    "fr": "Jour 2 : vous avez répété les phrases de Marc. Aujourd'hui : tout l'appel, les deux voix, en même temps que l'enregistrement. D'abord le MP3 lent (0:51), puis le MP3 normal (0:35).",
+    "lines": [
+     {
+      "ref": "0:00 to 0:09 · James and Marc",
+      "text": "Hello Marc, it's James, from the client team. / Hello James. How are you? / Fine, thanks. Can we have a meeting next week?"
+     },
+     {
+      "ref": "0:10 to 0:21 · Marc and James",
+      "text": "Yes, of course. When are you free? / Tuesday at ten? / Sorry, I'm busy on Tuesday. Is Wednesday OK? / Yes, Wednesday at ten is fine."
+     },
+     {
+      "ref": "0:21 to 0:34 · Marc and James",
+      "text": "Great. Ten o'clock UK time or French time? / UK time, please. So eleven o'clock in France. / Perfect. I'll send an invitation. / Thank you. Bye!"
+     }
+    ]
+   },
+   "dictation": [
+    "First, the customer order.",
+    "After that, we send the invoice.",
+    "The supplier delivers the stock on Monday."
+   ],
+   "pairs": [
+    [
+     "order",
+     "to order",
+     "same family",
+     "commande, commander"
+    ],
+    [
+     "delivery",
+     "to deliver",
+     "same family",
+     "livraison, livrer"
+    ],
+    [
+     "supplier",
+     "to supply",
+     "same family",
+     "fournisseur, fournir (comme dans « supply chain »)"
+    ],
+    [
+     "invoice",
+     "bill",
+     "same meaning",
+     "facture"
+    ],
+    [
+     "stock",
+     "inventory",
+     "same meaning",
+     "stock"
+    ]
+   ],
+   "mistakes": [
+    "sales",
+    "articles",
+    "work"
+   ],
+   "speaking": {
+    "task": "Explain a process to a client. 5 sentences. Use: First, Then, After that, Finally. Say it aloud 2 times.",
+    "fr": "Expliquez un processus à un client. 5 phrases. Utilisez : First, Then, After that, Finally (d'abord, ensuite, après cela, enfin). Dites-le à voix haute 2 fois.",
+    "frame": [
+     "Today we look at the … process.",
+     "First, …",
+     "Then, …",
+     "After that, …",
+     "Finally, …"
+    ],
+    "model": [
+     "Today we look at the sales process.",
+     "First, the customer sends an order.",
+     "Then, we check the stock.",
+     "After that, we deliver the products.",
+     "Finally, we send the invoice."
+    ],
+    "check": [
+     "I said First, Then, After that, Finally.",
+     "I said 'an order' and 'the invoice' with the article.",
+     "I spoke slowly and I did not stop."
+    ]
+   },
+   "homework": {
+    "en": "This page, Day 9, Step 7, writing box: explain one real process from your work in 4 sentences (First, Then, After that, Finally). 5 minutes.",
+    "fr": "Cette page, Jour 9, étape 7, zone d'écriture : expliquez un vrai processus de votre travail en 4 phrases (First, Then, After that, Finally). 5 minutes."
+   }
+  },
+  {
+   "id": 10,
+   "stage": "Speaking",
+   "title": "Open a meeting",
+   "focus": "A short update: two points and questions",
+   "why": {
+    "en": "In a consulting job you open meetings and give short updates. This recording is one person speaking to a team, like you in a meeting. It is the hardest recording so far, so the task is small: catch 3 facts and copy 4 short sentences.",
+    "fr": "Dans un poste de consultant, vous ouvrez des réunions et vous donnez de courtes informations. Dans cet enregistrement, une seule personne parle à une équipe, comme vous en réunion. C'est l'enregistrement le plus difficile jusqu'ici : la tâche est donc petite, trouver 3 faits et copier 4 phrases courtes."
+   },
+   "phrases": [
+    [
+     "Hello everyone. Thank you for your time.",
+     "Bonjour à tous. Merci pour votre temps."
+    ],
+    [
+     "I'll keep this meeting short.",
+     "Cette réunion sera courte."
+    ],
+    [
+     "I have two points today.",
+     "J'ai deux points aujourd'hui."
+    ],
+    [
+     "First, the stock. Second, the delivery dates.",
+     "Premièrement, le stock. Deuxièmement, les dates de livraison."
+    ],
+    [
+     "We found a solution.",
+     "Nous avons trouvé une solution."
+    ],
+    [
+     "Are there any questions?",
+     "Y a-t-il des questions ?"
+    ]
+   ],
+   "listening": {
+    "rec": "bcBriefing",
+    "task": {
+     "en": "This one is harder. It is normal if you do not understand everything. 1. Play the whole recording 1 time. Do not read. 2. Answer question 1. 3. Play it 2 more times. Answer questions 2 and 3.",
+     "fr": "Celui-ci est plus difficile. C'est normal de ne pas tout comprendre. 1. Écoutez en entier 1 fois, sans lire. 2. Répondez à la question 1. 3. Réécoutez 2 fois. Répondez aux questions 2 et 3."
+    },
+    "questions": [
+     {
+      "q": "Who is leaving at the end of this week?",
+      "opts": [
+       "The head of department",
+       "The sales manager",
+       "A customer"
+      ],
+      "fr": "Qui part à la fin de la semaine ? (head of department = chef de service)",
+      "ref": "paragraph 1"
+     },
+     {
+      "q": "What is closed next month?",
+      "opts": [
+       "The staff car park",
+       "The canteen",
+       "The office"
+      ],
+      "fr": "Qu'est-ce qui est fermé le mois prochain ? (car park = parking)",
+      "ref": "paragraph 2"
+     },
+     {
+      "q": "How do you pay in the canteen now?",
+      "opts": [
+       "With a smartphone or the company ID card",
+       "With cash",
+       "By bank transfer"
+      ],
+      "fr": "Comment paie-t-on à la cantine maintenant ? (cash = espèces)",
+      "ref": "paragraph 4"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcBriefing",
+    "fr": "Numéro de paragraphe = chaque bloc de la transcription, compté depuis le début. Ce sont 4 phrases courtes pour ouvrir et fermer une réunion.",
+    "lines": [
+     {
+      "ref": "Paragraph 1",
+      "text": "I'll keep this briefing quick."
+     },
+     {
+      "ref": "Paragraph 2",
+      "text": "I have two more quick points."
+     },
+     {
+      "ref": "Paragraph 3",
+      "text": "Don't worry, we've found a solution."
+     },
+     {
+      "ref": "Paragraph 5",
+      "text": "Are there any questions?"
+     }
+    ]
+   },
+   "dictation": [
+    "I have two points today.",
+    "We found a solution.",
+    "Are there any questions?"
+   ],
+   "pairs": [
+    [
+     "management",
+     "to manage",
+     "same family",
+     "direction, gérer"
+    ],
+    [
+     "solution",
+     "to solve",
+     "same family",
+     "solution, résoudre"
+    ],
+    [
+     "improvement",
+     "to improve",
+     "same family",
+     "amélioration, améliorer"
+    ],
+    [
+     "quick",
+     "fast",
+     "same meaning",
+     "rapide"
+    ],
+    [
+     "point",
+     "item",
+     "same meaning",
+     "point (de l'ordre du jour)"
+    ]
+   ],
+   "mistakes": [
+    "agenda",
+    "eldest",
+    "born"
+   ],
+   "speaking": {
+    "task": "Open a meeting with a client team. 6 short sentences, about 30 seconds. Say it aloud 2 times.",
+    "fr": "Ouvrez une réunion avec l'équipe du client. 6 phrases courtes, environ 30 secondes. Dites-le à voix haute 2 fois.",
+    "frame": [
+     "Hello everyone. Thank you for your time.",
+     "I'll keep this meeting short.",
+     "I have two points today.",
+     "First, …",
+     "Second, …",
+     "Are there any questions?"
+    ],
+    "model": [
+     "Hello everyone. Thank you for your time.",
+     "I'll keep this meeting short.",
+     "I have two points today.",
+     "First, the stock.",
+     "Second, the delivery dates.",
+     "Are there any questions?"
+    ],
+    "check": [
+     "I said 'I have two points today'.",
+     "I said 'First' and 'Second'.",
+     "I spoke for 30 seconds without reading."
+    ]
+   },
+   "homework": {
+    "en": "This page, Day 10, Step 7: say your meeting opening 3 times, standing up. 3 minutes.",
+    "fr": "Cette page, Jour 10, étape 7 : dites votre ouverture de réunion 3 fois, debout. 3 minutes."
+   }
+  },
+  {
+   "id": 11,
+   "stage": "Role-play",
+   "title": "Role-play: the client call",
+   "focus": "A full call to fix a meeting",
+   "why": {
+    "en": "The role-play 'un appel client' of your cahier was not done on 26 Nov. You now have all the phrases (Days 2, 3 and 7). Today you play it. You also listen to the Day 7 recording one more time, with no reading, to hear your progress.",
+    "fr": "Le jeu de rôle « un appel client » de votre cahier n'a pas été fait le 26 novembre. Vous avez maintenant toutes les phrases (Jours 2, 3 et 7). Aujourd'hui, vous le jouez. Vous réécoutez aussi l'enregistrement du Jour 7, sans lire, pour entendre vos progrès."
+   },
+   "phrases": [
+    [
+     "Hello, how are you?",
+     "Bonjour, comment allez-vous ?"
+    ],
+    [
+     "Are you available for a meeting this week?",
+     "Êtes-vous disponible pour une réunion cette semaine ?"
+    ],
+    [
+     "Sorry, I'm busy on Monday. Is Thursday OK?",
+     "Désolé, je suis pris lundi. Jeudi, ça va ?"
+    ],
+    [
+     "Two o'clock UK time or French time?",
+     "Deux heures, heure anglaise ou heure française ?"
+    ],
+    [
+     "So three o'clock in France.",
+     "Donc trois heures en France."
+    ],
+    [
+     "Perfect. I'll send an invitation.",
+     "Parfait. J'envoie une invitation."
+    ]
+   ],
+   "listening": {
+    "rec": "bcMeeting",
+    "task": {
+     "en": "You know this recording (Days 7 and 8). Today: no reading at all. 1. Play the whole recording 1 time. 2. Answer the 3 questions. 3. Play it again to check.",
+     "fr": "Vous connaissez cet enregistrement (Jours 7 et 8). Aujourd'hui : sans lire du tout. 1. Écoutez en entier 1 fois. 2. Répondez aux 3 questions. 3. Réécoutez pour vérifier."
+    },
+    "questions": [
+     {
+      "q": "Why does Lucy want 9 o'clock?",
+      "opts": [
+       "She has another meeting at 12",
+       "She is on holiday",
+       "The room is closed"
+      ],
+      "fr": "Pourquoi Lucy veut-elle 9 heures ?",
+      "ref": "line 5"
+     },
+     {
+      "q": "What will Anna send to everyone?",
+      "opts": [
+       "An email with an updated invite",
+       "The report",
+       "The invoice"
+      ],
+      "fr": "Qu'est-ce qu'Anna va envoyer à tout le monde ?",
+      "ref": "line 12"
+     },
+     {
+      "q": "Do they cancel the meeting?",
+      "opts": [
+       "No, they only change the time",
+       "Yes, they cancel it",
+       "Yes, Lucy cannot come"
+      ],
+      "fr": "Annulent-ils la réunion ?",
+      "ref": "line 14"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcBooking",
+    "fr": "Vous connaissez cet enregistrement (Jour 3). Aujourd'hui, shadowing complet : parlez en même temps que la voix, sans pause. Numéro de ligne = chaque prise de parole.",
+    "lines": [
+     {
+      "ref": "Line 22 · Staff",
+      "text": "Is that OK?"
+     },
+     {
+      "ref": "Line 23 · Jamie",
+      "text": "Is it possible to change the time as well?"
+     },
+     {
+      "ref": "Line 24 · Staff",
+      "text": "Is eight OK for you?"
+     }
+    ]
+   },
+   "dictation": [
+    "Are you available for a meeting this week?",
+    "Two o'clock UK time or French time?",
+    "So three o'clock in France."
+   ],
+   "pairs": [
+    [
+     "arrange",
+     "organise",
+     "same meaning",
+     "organiser"
+    ],
+    [
+     "check",
+     "verify",
+     "same meaning",
+     "vérifier"
+    ],
+    [
+     "available",
+     "availability",
+     "same family",
+     "disponible, disponibilité"
+    ],
+    [
+     "propose",
+     "suggest",
+     "same meaning",
+     "proposer"
+    ],
+    [
+     "busy",
+     "not free",
+     "same meaning",
+     "pris, pas libre"
+    ]
+   ],
+   "mistakes": [
+    "ok",
+    "sales",
+    "agenda"
+   ],
+   "speaking": {
+    "task": "Role-play. An English client calls you to fix a video meeting next week. Read each client line. Answer aloud. Play it 2 times: the second time, close the model.",
+    "fr": "Jeu de rôle (situation fictive de votre cahier). Un client anglais vous appelle pour fixer une réunion en visio la semaine prochaine. Lisez chaque phrase du client. Répondez à voix haute. Jouez-le 2 fois : la deuxième fois, fermez le modèle.",
+    "turns": [
+     {
+      "c": "Hello, it's Anna from the client team. Can we have a meeting next week?",
+      "y": "Say yes. Ask when she is free."
+     },
+     {
+      "c": "Monday at two?",
+      "y": "You are busy on Monday. Propose Thursday."
+     },
+     {
+      "c": "Thursday at two is fine.",
+      "y": "Check: UK time or French time?"
+     },
+     {
+      "c": "UK time.",
+      "y": "Say the French time. Say you send an invitation."
+     }
+    ],
+    "model": [
+     "Yes, of course. When are you free?",
+     "Sorry, I'm busy on Monday. Is Thursday OK?",
+     "Two o'clock UK time or French time?",
+     "So three o'clock in France. Perfect, I'll send an invitation."
+    ],
+    "check": [
+     "I played it one time without the model.",
+     "I said 'busy on Monday' (on + day).",
+     "I said the French time and 'I'll send an invitation'."
+    ]
+   },
+   "homework": {
+    "en": "Your cahier, tab 'Cours 2', card 'Facultatif · Jeu de rôle : un appel client': open the model exchange and read role A aloud 2 times. 5 minutes.",
+    "fr": "Votre cahier, onglet « Cours 2 », carte « Facultatif · Jeu de rôle : un appel client » : ouvrez le modèle et lisez le rôle A à voix haute 2 fois. 5 minutes."
+   }
+  },
+  {
+   "id": 12,
+   "stage": "Role-play",
+   "title": "Role-play: your first client meeting",
+   "focus": "From hello to the next invitation",
+   "why": {
+    "en": "Last day of this bank: your first meeting with a client, from 'Nice to meet you' to the next invitation. The drill checks your 7 recorded mistakes one last time. You listen to the Day 6 recording again with no help, to measure your progress.",
+    "fr": "Dernier jour de cette série : votre première réunion avec un client, de « Nice to meet you » à la prochaine invitation. L'exercice vérifie vos 7 erreurs notées une dernière fois. Vous réécoutez l'enregistrement du Jour 6 sans aide, pour mesurer vos progrès."
+   },
+   "phrases": [
+    [
+     "Nice to meet you. I'm Frédéric, your SAP consultant.",
+     "Enchanté. Je suis Frédéric, votre consultant SAP."
+    ],
+    [
+     "I work in supply chain and sales.",
+     "Je travaille dans la supply chain et les ventes."
+    ],
+    [
+     "Here is the agenda: two points.",
+     "Voici l'ordre du jour : deux points."
+    ],
+    [
+     "Can you explain your process, please?",
+     "Pouvez-vous expliquer votre processus ?"
+    ],
+    [
+     "Sorry, could you speak more slowly, please?",
+     "Pardon, pourriez-vous parler plus lentement ?"
+    ],
+    [
+     "Is next Wednesday OK for you?",
+     "Mercredi prochain, ça vous convient ?"
+    ]
+   ],
+   "listening": {
+    "rec": "bcMessage",
+    "task": {
+     "en": "You know this recording from Day 6. Today: no reading, no French help first. 1. Play the whole recording 1 time. 2. Answer the 3 questions. 3. Play it again to check.",
+     "fr": "Vous connaissez cet enregistrement (Jour 6). Aujourd'hui : sans lire, et sans aide en français au début. 1. Écoutez en entier 1 fois. 2. Répondez aux 3 questions. 3. Réécoutez pour vérifier."
+    },
+    "questions": [
+     {
+      "q": "Which project is the call about?",
+      "opts": [
+       "The PXO project",
+       "The SAP project",
+       "The sales project"
+      ],
+      "fr": "De quel projet parle l'appel ?",
+      "ref": "line 10"
+     },
+     {
+      "q": "What does Peter give after his phone number?",
+      "opts": [
+       "His email address",
+       "His office address",
+       "His schedule"
+      ],
+      "fr": "Que donne Peter après son numéro de téléphone ?",
+      "ref": "lines 12 to 14"
+     },
+     {
+      "q": "What will Jane do?",
+      "opts": [
+       "Tell Maria that Peter called",
+       "Send the figures to Peter",
+       "Call the customer"
+      ],
+      "fr": "Que va faire Jane ?",
+      "ref": "line 19"
+     }
+    ]
+   },
+   "shadowing": {
+    "rec": "bcMessage",
+    "fr": "Shadowing complet : parlez en même temps que la voix, sans pause. Numéro de ligne = chaque prise de parole, comptée depuis le début de la transcription.",
+    "lines": [
+     {
+      "ref": "Line 1 · Jane",
+      "text": "Hello, this is the sales department."
+     },
+     {
+      "ref": "Line 10 · Peter",
+      "text": "I need the new project figures."
+     },
+     {
+      "ref": "Line 15 · Jane",
+      "text": "Can I read that back to you?"
+     },
+     {
+      "ref": "Line 19 · Jane",
+      "text": "I'll tell her you called."
+     }
+    ]
+   },
+   "dictation": [
+    "I work in supply chain and sales.",
+    "Can you explain your process, please?",
+    "Is next Wednesday OK for you?"
+   ],
+   "pairs": [
+    [
+     "need",
+     "requirement",
+     "same meaning",
+     "besoin, exigence"
+    ],
+    [
+     "explain",
+     "explanation",
+     "same family",
+     "expliquer, explication"
+    ],
+    [
+     "present",
+     "presentation",
+     "same family",
+     "présenter, présentation"
+    ],
+    [
+     "train",
+     "training",
+     "same family",
+     "former, formation"
+    ],
+    [
+     "use",
+     "user",
+     "same family",
+     "utiliser, utilisateur"
+    ]
+   ],
+   "mistakes": [
+    "work",
+    "articles",
+    "sales",
+    "agenda",
+    "ok",
+    "born",
+    "eldest"
+   ],
+   "speaking": {
+    "task": "Role-play. First video meeting with Sarah, the project manager on the client side. Read each client line. Answer aloud. Play it 2 times: the second time, close the model.",
+    "fr": "Jeu de rôle (situation fictive, avec Sarah de votre cahier). Première réunion en visio avec Sarah, cheffe de projet chez le client. Lisez chaque phrase du client. Répondez à voix haute. Jouez-le 2 fois : la deuxième fois, fermez le modèle.",
+    "turns": [
+     {
+      "c": "Hello, I'm Sarah. I'm the project manager on the client side.",
+      "y": "Greet her. Say your name, your job and your field."
+     },
+     {
+      "c": "Nice to meet you too. Where are you based?",
+      "y": "Answer. Ask 'And you?'"
+     },
+     {
+      "c": "I'm in Manchester, in England. What is the agenda today?",
+      "y": "Give 2 points: First, Then."
+     },
+     {
+      "c": "OK. We send the invoice after the delivery, normally in two days, sometimes three.",
+      "y": "She speaks fast. Ask her to speak more slowly."
+     },
+     {
+      "c": "Of course. We send the invoice after the delivery.",
+      "y": "Say thank you. Propose the next meeting: day, time, 'Is that OK for you?'"
+     },
+     {
+      "c": "Yes, that's fine.",
+      "y": "Say you send an invitation. Say goodbye."
+     }
+    ],
+    "model": [
+     "Nice to meet you, Sarah. I'm Frédéric. I'm a functional consultant. I work in supply chain and sales.",
+     "I'm based in France. And you?",
+     "Here is the agenda. First, the sales process. Then, the deliveries.",
+     "Sorry, could you speak more slowly, please?",
+     "Thank you. Are you free next Wednesday at ten? Is that OK for you?",
+     "Perfect. I'll send an invitation. Goodbye."
+    ],
+    "check": [
+     "I said 'I'm a functional consultant' with 'a'.",
+     "I said 'agenda' for the points and 'sales' with /seɪlz/.",
+     "I asked 'Is that OK for you?'",
+     "I played it one time without the model."
+    ]
+   },
+   "homework": {
+    "en": "This page, end of Day 12: press 'Copy my answers and email Stephen'. Then open the tab '12 days', choose one day you rated 'hard' and do it again this week. 2 minutes, then 20 minutes.",
+    "fr": "Cette page, fin du Jour 12 : appuyez sur « Copy my answers and email Stephen ». Puis ouvrez l'onglet « 12 days », choisissez un jour noté « hard » et refaites-le cette semaine. 2 minutes, puis 20 minutes."
+   }
+  }
+ ]
 };
 /* ========================= END OF DATA BLOCK ========================= */
 
