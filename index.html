@@ -137,6 +137,9 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;color:var(--ink2);fo
 @media print{.printonly{display:block}body{background:#fff;font-size:11pt}.tabs,.skip,button,.btn,.row,fieldset.rate,.noprint{display:none!important}.top{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}.top h1,.top .goal,.top .goal strong,.top .tag,.top .chip{color:#000}.step,.panel,.why{break-inside:avoid;border-color:#999;background:#fff}.step .label{background:#fff;color:#000;border-bottom:1px solid #000}.step .label span:last-child{color:#000}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .note{margin:6px 0 0;font-size:.9rem;line-height:1.35;color:var(--ink2)}
+.blocks,.use{margin:6px 0 0;font-size:.9rem;line-height:1.5;color:var(--ink2,#55656f)}
+.blocks a{color:inherit}
+.blocks a.on{font-weight:700;text-decoration:none}
 </style>
 </head>
 <body id="artifacts-component-root-html">
@@ -2758,7 +2761,7 @@ function rating(k){
   const o=[["easy","Easy"],["right","Right"],["hard","Hard"]].map(x=>'<label><input type="radio" name="rate-'+k+'" value="'+x[0]+'"'+(v===x[0]?" checked":"")+" data-rate=\""+k+'"> '+x[1]+"</label>").join("");
   return '<fieldset class="rate"><legend>How was this step?</legend><div class="r3">'+o+"</div></fieldset>";
 }
-function step(i,inner){const a=ACTS[i];return '<section class="step" id="step-'+a.k+'" aria-labelledby="h-'+a.k+'"><div class="label"><span>STEP '+(i+1)+" OF 7</span><span>"+a.min+' MIN</span></div><h3 id="h-'+a.k+'">'+esc(a.n)+"</h3>"+inner+rating(a.k)+"</section>";}
+function step(i,inner){const a=ACTS[i];const d=DATA.days[S.cur.day]||{};const bar=ACTS.map(function(x,j){return '<a href="#step-'+x.k+'"'+(j===i?' class="on" aria-current="step"':"")+'>'+(j+1)+" "+esc(x.n)+"</a>";}).join('<span aria-hidden="true"> · </span>');return '<section class="step" id="step-'+a.k+'" aria-labelledby="h-'+a.k+'"><div class="label"><span>STEP '+(i+1)+" OF 7</span><span>"+a.min+' MIN</span></div><h3 id="h-'+a.k+'">'+esc(a.n)+"</h3>"+'<p class="blocks"><b>Blocks on this page:</b> '+bar+'</p>'+(d.focus?'<p class="use"><b>What to do, and with what:</b> '+esc(d.focus)+'. Say the sentence aloud before you answer.'+'</p>':"")+inner+rating(a.k)+"</section>";}
 function recCard(id){const r=DATA.recordings[id];return '<div class="rec"><p><strong>'+esc(r.title)+'</strong> <span class="chip">'+esc(r.level)+'</span></p><p class="small">'+esc(r.source)+". "+esc(r.how)+'</p><p class="small printonly">'+esc(r.url)+'</p><p class="row"><a class="btn go" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+(r.level==="cahier"?"Open your cahier (new tab)":"Open the recording (new tab)")+"</a></p></div>";}
 function mcq(qid,num,q,meta){
   const opts=shuffle(q.opts,S.cur.day+"|"+qid+"|"+q.q);
