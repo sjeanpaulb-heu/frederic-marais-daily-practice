@@ -136,6 +136,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;color:var(--ink2);fo
 @media (max-width:520px){body{font-size:16px}.pair{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr 1fr}.tile b{font-size:1.5rem}.strip{grid-template-columns:repeat(6,1fr)}.rate .r3{gap:5px}.rate label{padding:6px 2px;font-size:.9rem}}
 @media print{.printonly{display:block}body{background:#fff;font-size:11pt}.tabs,.skip,button,.btn,.row,fieldset.rate,.noprint{display:none!important}.top{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}.top h1,.top .goal,.top .goal strong,.top .tag,.top .chip{color:#000}.step,.panel,.why{break-inside:avoid;border-color:#999;background:#fff}.step .label{background:#fff;color:#000;border-bottom:1px solid #000}.step .label span:last-child{color:#000}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.note{margin:6px 0 0;font-size:.9rem;line-height:1.35;color:var(--ink2)}
 </style>
 </head>
 <body id="artifacts-component-root-html">
@@ -343,7 +344,11 @@ const DATA ={
       "a meeting",
       "meeting",
       "a meetings"
-     ]
+     ],
+     "exp": {
+      "en": "A singular countable noun needs an article: a meeting, a customer, a consultant.",
+      "fr": "Un nom singulier et comptable a besoin d'un article : a meeting, a customer, a consultant."
+     }
     },
     {
      "q": "I'm ___ .",
@@ -351,7 +356,11 @@ const DATA ={
       "a functional consultant",
       "functional consultant",
       "the functional consultant of"
-     ]
+     ],
+     "exp": {
+      "en": "Your job takes a: I'm a functional consultant.",
+      "fr": "Votre métier prend « a » : I'm a functional consultant."
+     }
     },
     {
      "q": "___ called me about an order.",
@@ -359,7 +368,11 @@ const DATA ={
       "A customer",
       "Customer",
       "A customers"
-     ]
+     ],
+     "exp": {
+      "en": "A customer is one person. The sentence starts with the person, so it takes a.",
+      "fr": "A customer, c'est une personne. La phrase commence par la personne, donc « a »."
+     }
     },
     {
      "q": "I need English for ___ with customers.",
@@ -367,7 +380,11 @@ const DATA ={
       "meetings",
       "meeting",
       "a meetings"
-     ]
+     ],
+     "exp": {
+      "en": "After for, the plural with no article: for meetings with customers.",
+      "fr": "Après « for », le pluriel sans article : for meetings with customers."
+     }
     },
     {
      "q": "Can we have ___ next week?",
@@ -375,7 +392,11 @@ const DATA ={
       "a meeting",
       "meeting",
       "the meetings"
-     ]
+     ],
+     "exp": {
+      "en": "Have + a meeting: the meeting is one countable thing.",
+      "fr": "Have + a meeting : la réunion est une chose comptable, donc « a »."
+     }
     }
    ]
   },
@@ -619,7 +640,11 @@ const DATA ={
       "Can we change the time?",
       "Can we change the time ?",
       "Can we change the time."
-     ]
+     ],
+     "exp": {
+      "en": "In English the question mark touches the last word. No space before it.",
+      "fr": "En anglais, le point d'interrogation touche le dernier mot. Pas d'espace avant."
+     }
     },
     {
      "q": "Which one is correct?",
@@ -627,7 +652,11 @@ const DATA ={
       "How about Monday at three?",
       "How about monday at three?",
       "How about Monday at three ?"
-     ]
+     ],
+     "exp": {
+      "en": "Days take a capital letter: Monday, Friday. The question mark still has no space.",
+      "fr": "Les jours prennent une majuscule : Monday, Friday. Et toujours pas d'espace avant le point d'interrogation."
+     }
     },
     {
      "q": "Which one is correct?",
@@ -635,7 +664,11 @@ const DATA ={
       "So that's Friday at five.",
       "S that's Friday at five.",
       "So that's friday at five."
-     ]
+     ],
+     "exp": {
+      "en": "A sentence starts with a capital, and So that's, not S that's.",
+      "fr": "Une phrase commence par une majuscule, et on écrit So that's, pas S that's."
+     }
     },
     {
      "q": "Which one is correct?",
@@ -643,7 +676,11 @@ const DATA ={
       "Are you coming to the meeting?",
       "Are you coming in the metting?",
       "Are you coming in the meeting?"
-     ]
+     ],
+     "exp": {
+      "en": "Meeting has two e. And you come to a meeting, not in a meeting.",
+      "fr": "Meeting a deux « e ». Et on dit come to a meeting, pas in a meeting."
+     }
     },
     {
      "q": "Which one is correct?",
@@ -651,7 +688,11 @@ const DATA ={
       "It starts at six.",
       "It starts at 6.",
       "it starts at six ."
-     ]
+     ],
+     "exp": {
+      "en": "A time with at takes figures only in a table. In a sentence, write six.",
+      "fr": "Une heure avec « at » s'écrit en lettres dans une phrase : six, pas 6."
+     }
     }
    ]
   }
@@ -2724,7 +2765,7 @@ function mcq(qid,num,q,meta){
   QREG[qid]={answer:q.opts[0],opts:opts,tag:meta&&meta.tag,why:meta&&meta.why,type:"mcq"};
   const c=S.cur,picked=c.picks[qid],solved=c.solved[qid];
   const o=opts.map((t,i)=>'<label class="'+(solved&&t===q.opts[0]?"right":"")+'"><input type="radio" name="'+qid+'" value="'+i+'"'+(picked===t?" checked":"")+"> <span>"+esc(t)+"</span></label>").join("");
-  return '<div class="q" data-qbox="'+qid+'"><p class="qt">'+num+". "+esc(q.q)+(meta&&meta.extra?' <span class="chip">extra drill</span>':"")+(q.ref?' <span class="small">('+esc(q.ref)+")</span>":"")+'</p><div class="opts" role="radiogroup" aria-label="'+esc(q.q)+'">'+o+'</div><div class="row"><button type="button" class="b sm" data-act="check" data-q="'+qid+'">Check</button><button type="button" class="b sm ghost" data-act="reveal" data-q="'+qid+'">Show answer</button><span class="fb'+(solved?" good":"")+'" aria-live="polite">'+(solved?"Correct: "+esc(q.opts[0]):"")+"</span></div>"+frBox(q.fr)+"</div>";
+  return '<div class="q" data-qbox="'+qid+'"><p class="qt">'+num+". "+esc(q.q)+(meta&&meta.extra?' <span class="chip">extra drill</span>':"")+(q.ref?' <span class="small">('+esc(q.ref)+")</span>":"")+'</p><div class="opts" role="radiogroup" aria-label="'+esc(q.q)+'">'+o+'</div><div class="row"><button type="button" class="b sm" data-act="check" data-q="'+qid+'">Check</button><button type="button" class="b sm ghost" data-act="reveal" data-q="'+qid+'">Show answer</button><span class="fb'+(solved?" good":"")+'" aria-live="polite">'+(solved?"Correct: "+esc(q.opts[0]):"")+"</span></div>"+frBox(q.fr)+(q.exp?'<p class="note"><strong>Why:</strong> '+esc(q.exp.en)+'</p><p class="note frt" lang="fr">'+esc(q.exp.fr)+"</p>":"")+"</div>";
 }
 function sPhrases(d){
   let li=d.phrases.map((p,i)=>'<li><span class="en">'+esc(p[0])+'</span><span class="row" style="margin:0"><button type="button" class="b sm ghost" data-act="say" data-rate="0.75" data-text="'+esc(p[2]||p[0])+'" aria-label="Listen slowly: '+esc(p[0])+'">Slow</button><button type="button" class="b sm ghost" data-act="say" data-rate="1" data-text="'+esc(p[2]||p[0])+'" aria-label="Listen at normal speed: '+esc(p[0])+'">Normal</button></span><span class="frt" lang="fr">'+esc(p[1])+"</span></li>").join("");
@@ -2758,7 +2799,7 @@ function sMistakes(d){
   const c=S.cur;
   const qs=c.items.map((it,i)=>{const m=DATA.mistakes[it.tag],q=m.items[it.i];return mcq("M"+i,i+1,{q:q.q,opts:q.opts,fr:m.fr},{tag:it.tag,extra:it.extra});}).join("");
   const ex=c.extra.length?'<p class="small"><strong>Extra drill today:</strong> '+esc(c.extra.map(t=>DATA.mistakes[t].label).join(", "))+". You made this mistake last time, so there are "+A.extraQuestions+" more questions on it.</p>":"";
-  return step(5,'<p class="do">These are your recorded mistakes. Say the full sentence aloud first. Then choose and press Check.</p>'+frBox("Ce sont vos erreurs notées par Stephen. Dites d'abord la phrase complète à voix haute. Puis choisissez et appuyez sur « Check ». La règle est dans « Aide en français » sous chaque question.")+ex+qs);
+  return step(5,'<p class="do">These are your recorded mistakes, taken from Block 1 (essential phrases) and Block 7 (speaking task) of your days. Structure: short sentences in the present simple, the past simple and the future with going to. Say the full sentence aloud first. Then choose and press Check. After each answer, the reason appears underneath, right or wrong.</p>'+frBox("Ce sont vos erreurs notées par Stephen, tirées du bloc 1 (phrases essentielles) et du bloc 7 (tâche orale) de vos journées. Structure : phrases courtes au présent simple, au passé simple et au futur avec going to. Dites d'abord la phrase complète à voix haute, puis choisissez et appuyez sur « Check ». Après chaque réponse, la raison s'affiche en dessous, que la réponse soit juste ou fausse.")+ex+qs);
 }
 function sSpeaking(d){
   const c=S.cur,Sp=d.speaking;let body="";
